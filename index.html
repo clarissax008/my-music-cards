@@ -6,951 +6,874 @@
 <title>MY CARDS</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=Orbitron:wght@500;600;700;800&family=Bebas+Neue&display=swap');
-
-:root{
-  --bg:#070707;
-  --panel:#111111;
-  --panel2:#171717;
-  --text:#ffffff;
-  --muted:#9a9a9a;
-  --line:rgba(255,255,255,.12);
-  --accent:#ffffff;
-  --radius:24px;
-}
-
 *{
   box-sizing:border-box;
   -webkit-tap-highlight-color:transparent;
 }
 
+:root{
+  --bg:#050505;
+  --panel:rgba(255,255,255,.075);
+  --panel2:rgba(255,255,255,.11);
+  --line:rgba(255,255,255,.14);
+  --text:#fff;
+  --muted:#aaa;
+  --accent:#fff;
+}
+
 html,body{
+  margin:0;
+  padding:0;
   width:100%;
   height:100%;
-  margin:0;
-  overflow:hidden;
   background:#050505;
   color:white;
-  font-family:Inter,Arial,sans-serif;
+  font-family:Arial,Helvetica,sans-serif;
+  overflow:hidden;
 }
 
 body{
-  position:relative;
+  background:
+    radial-gradient(circle at 15% 15%,rgba(255,0,140,.13),transparent 30%),
+    radial-gradient(circle at 85% 20%,rgba(0,200,255,.12),transparent 30%),
+    radial-gradient(circle at 50% 90%,rgba(140,0,255,.12),transparent 35%),
+    #050505;
 }
 
-button,
-input,
-textarea,
-select{
+button,input,select{
   font:inherit;
 }
 
 button{
+  border:0;
   cursor:pointer;
 }
 
 .app{
   width:100%;
-  height:100dvh;
+  height:100%;
   position:relative;
-  overflow:hidden;
-  background:
-    radial-gradient(circle at 15% 15%,rgba(255,0,180,.12),transparent 30%),
-    radial-gradient(circle at 85% 20%,rgba(0,200,255,.10),transparent 30%),
-    radial-gradient(circle at 50% 100%,rgba(150,0,255,.10),transparent 35%),
-    #050505;
-}
-
-.app:before{
-  content:"";
-  position:absolute;
-  inset:-50%;
-  pointer-events:none;
-  background:
-    linear-gradient(
-      115deg,
-      transparent 0%,
-      rgba(255,0,120,.05) 20%,
-      rgba(0,255,255,.06) 35%,
-      rgba(255,255,255,.025) 50%,
-      rgba(255,0,200,.05) 65%,
-      transparent 80%
-    );
-  transform:rotate(8deg);
-  animation:organza 12s linear infinite;
-}
-
-@keyframes organza{
-  from{transform:translateX(-5%) rotate(8deg)}
-  50%{transform:translateX(5%) rotate(8deg)}
-  to{transform:translateX(-5%) rotate(8deg)}
-}
-
-.topbar{
-  position:absolute;
-  z-index:20;
-  top:0;
-  left:0;
-  right:0;
-  height:72px;
-  padding:0 28px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  border-bottom:1px solid rgba(255,255,255,.08);
-  background:rgba(5,5,5,.65);
-  backdrop-filter:blur(20px);
-}
-
-.logo{
-  font-size:17px;
-  font-weight:900;
-  letter-spacing:.18em;
-}
-
-.step{
-  color:#8d8d8d;
-  font-size:11px;
-  letter-spacing:.18em;
-  text-transform:uppercase;
 }
 
 .screen{
   position:absolute;
-  inset:72px 0 0;
-  padding:34px;
+  inset:0;
   display:none;
+  flex-direction:column;
   overflow:hidden;
 }
 
 .screen.active{
   display:flex;
-  animation:screenIn .35s ease both;
 }
 
-@keyframes screenIn{
-  from{
-    opacity:0;
-    transform:translateX(18px);
-  }
-  to{
-    opacity:1;
-    transform:translateX(0);
-  }
+.topbar{
+  height:70px;
+  min-height:70px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 28px;
+  border-bottom:1px solid rgba(255,255,255,.08);
+  background:rgba(0,0,0,.4);
+  backdrop-filter:blur(20px);
+  z-index:20;
+}
+
+.logo{
+  font-size:22px;
+  font-weight:900;
+  letter-spacing:4px;
+}
+
+.back{
+  background:rgba(255,255,255,.08);
+  color:#fff;
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:14px;
+  padding:10px 16px;
+}
+
+.content{
+  flex:1;
+  overflow:auto;
+  padding:35px;
 }
 
 .center{
-  width:min(1100px,100%);
-  margin:auto;
-}
-
-.hero{
+  justify-content:center;
+  align-items:center;
   text-align:center;
 }
 
-.eyebrow{
-  font-size:11px;
-  letter-spacing:.3em;
-  color:#999;
-  text-transform:uppercase;
-  margin-bottom:22px;
+.hero{
+  max-width:900px;
+  width:100%;
+  text-align:center;
 }
 
 .hero h1{
-  font-size:clamp(58px,11vw,140px);
-  line-height:.82;
-  margin:0;
-  font-weight:900;
-  letter-spacing:-.08em;
-  background:
-    linear-gradient(
-      110deg,
-      #fff,
-      #ff9ee9 18%,
-      #fff 34%,
-      #91ffff 53%,
-      #fff 70%,
-      #ff9de8 88%,
-      #fff
-    );
-  background-size:250% 100%;
+  font-size:clamp(60px,12vw,150px);
+  line-height:.85;
+  margin:0 0 25px;
+  font-weight:1000;
+  letter-spacing:-5px;
+  background:linear-gradient(
+    100deg,
+    #fff,
+    #ff74d5,
+    #78eaff,
+    #fff,
+    #b78cff,
+    #fff
+  );
+  background-size:300% 300%;
   -webkit-background-clip:text;
-  background-clip:text;
   color:transparent;
-  animation:shine 7s linear infinite;
+  animation:rainbow 9s ease infinite;
 }
 
-@keyframes shine{
-  to{background-position:250% 0}
+@keyframes rainbow{
+  0%{background-position:0 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0 50%}
 }
 
 .hero p{
   color:#aaa;
-  max-width:540px;
-  margin:28px auto;
-  line-height:1.6;
+  font-size:18px;
+  margin-bottom:35px;
 }
 
 .primary{
-  border:0;
+  padding:16px 28px;
+  border-radius:18px;
   color:#000;
   background:#fff;
-  border-radius:999px;
-  padding:16px 27px;
   font-weight:800;
-  letter-spacing:.05em;
-  transition:.2s;
-}
-
-.primary:hover{
-  transform:translateY(-2px);
-  box-shadow:0 12px 40px rgba(255,255,255,.15);
+  font-size:16px;
+  box-shadow:0 15px 50px rgba(255,255,255,.15);
 }
 
 .secondary{
-  border:1px solid var(--line);
-  background:rgba(255,255,255,.04);
-  color:white;
-  border-radius:999px;
-  padding:14px 22px;
-  font-weight:700;
+  padding:13px 20px;
+  border-radius:14px;
+  color:#fff;
+  background:rgba(255,255,255,.09);
+  border:1px solid rgba(255,255,255,.12);
 }
 
-.nav{
-  position:absolute;
-  left:34px;
-  right:34px;
-  bottom:28px;
-  display:flex;
-  justify-content:space-between;
-  pointer-events:none;
+.danger{
+  background:rgba(255,50,80,.15);
+  color:#ff8095;
+  border:1px solid rgba(255,50,80,.25);
 }
 
-.nav > *{
-  pointer-events:auto;
-}
-
-.title{
-  font-size:clamp(30px,5vw,58px);
-  font-weight:900;
-  letter-spacing:-.045em;
+h2{
   margin:0 0 10px;
+  font-size:38px;
 }
 
 .subtitle{
-  color:#9c9c9c;
-  margin:0 0 28px;
-  max-width:650px;
-  line-height:1.5;
-}
-
-.panel{
-  border:1px solid var(--line);
-  background:rgba(18,18,18,.72);
-  backdrop-filter:blur(22px);
-  border-radius:var(--radius);
-  padding:25px;
-  box-shadow:0 20px 70px rgba(0,0,0,.25);
-}
-
-.input{
-  width:100%;
-  border:1px solid rgba(255,255,255,.12);
-  background:#090909;
-  color:white;
-  padding:16px 17px;
-  border-radius:15px;
-  outline:none;
-  transition:.2s;
-}
-
-.input:focus{
-  border-color:rgba(255,255,255,.5);
-  box-shadow:0 0 0 3px rgba(255,255,255,.04);
-}
-
-.label{
-  display:block;
   color:#aaa;
-  font-size:11px;
-  text-transform:uppercase;
-  letter-spacing:.14em;
-  margin:0 0 9px;
+  margin:0 0 30px;
 }
 
-.bigInput{
-  font-size:20px;
-  padding:19px;
+.field{
+  width:100%;
+  max-width:750px;
+  margin:0 auto 20px;
+}
+
+.field label{
+  display:block;
+  text-align:left;
+  font-size:13px;
+  color:#aaa;
+  margin-bottom:8px;
+}
+
+input,select{
+  width:100%;
+  padding:15px 17px;
+  border-radius:15px;
+  border:1px solid rgba(255,255,255,.13);
+  background:rgba(255,255,255,.07);
+  color:#fff;
+  outline:none;
+}
+
+input:focus,select:focus{
+  border-color:rgba(255,255,255,.4);
 }
 
 .countGrid{
   display:grid;
   grid-template-columns:repeat(4,1fr);
-  gap:12px;
-  margin-top:20px;
+  gap:15px;
+  max-width:800px;
+  margin:25px auto;
 }
 
-.countBtn{
-  min-height:100px;
-  border:1px solid var(--line);
-  background:#101010;
-  color:white;
-  border-radius:20px;
-  font-size:24px;
+.countButton{
+  padding:25px 10px;
+  border-radius:18px;
+  color:#fff;
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.12);
+  font-size:22px;
   font-weight:800;
 }
 
-.countBtn small{
-  display:block;
-  font-size:10px;
-  color:#888;
-  margin-top:7px;
-  text-transform:uppercase;
-  letter-spacing:.1em;
-}
-
-.countBtn.selected{
-  background:white;
-  color:black;
+.countButton:hover{
+  background:rgba(255,255,255,.14);
 }
 
 .songList{
-  height:calc(100dvh - 270px);
-  overflow:auto;
-  padding-right:8px;
+  max-width:1000px;
+  margin:auto;
 }
 
 .songRow{
   display:grid;
-  grid-template-columns:1.5fr 1.2fr .55fr 44px;
-  gap:9px;
-  margin-bottom:9px;
-}
-
-.iconBtn{
-  border:1px solid var(--line);
-  border-radius:14px;
-  background:#101010;
-  color:white;
-  font-size:20px;
-}
-
-.addSong{
-  margin-top:12px;
-}
-
-.suggestionBox{
-  margin-top:18px;
-  display:flex;
+  grid-template-columns:1.5fr 1.2fr .55fr auto;
   gap:10px;
-  flex-wrap:wrap;
+  margin-bottom:10px;
 }
 
-.suggestion{
-  border:1px solid var(--line);
-  background:#111;
-  color:white;
-  border-radius:999px;
-  padding:9px 13px;
-  font-size:12px;
-}
-
-.suggestion:hover{
-  background:#fff;
-  color:#000;
-}
-
-.designChoice{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:18px;
-}
-
-.designCard{
-  min-height:300px;
-  border:1px solid var(--line);
-  border-radius:26px;
-  background:#101010;
-  padding:22px;
-  position:relative;
-  overflow:hidden;
-  transition:.25s;
-}
-
-.designCard:hover{
-  transform:translateY(-4px);
-  border-color:rgba(255,255,255,.35);
-}
-
-.designCard h3{
-  font-size:24px;
-  margin:0 0 7px;
-}
-
-.designCard p{
-  color:#888;
-  line-height:1.5;
-  font-size:13px;
-}
-
-.miniCard{
-  position:absolute;
-  width:150px;
-  height:215px;
-  right:35px;
-  bottom:-25px;
+.songRow button{
+  width:46px;
   border-radius:13px;
-  box-shadow:0 20px 60px #000;
-  transform:rotate(8deg);
 }
 
-.qrMini{
-  background:
-    repeating-linear-gradient(45deg,#000 0 4px,#fff 4px 8px);
-  border:10px solid white;
-}
-
-.infoMini{
-  background:linear-gradient(135deg,#171717,#555);
+.toolbar{
   display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  padding:16px;
-  text-align:center;
-}
-
-.infoMini .y{
-  font-size:48px;
-  font-weight:900;
-  margin:auto;
-}
-
-.editorLayout{
-  width:min(1250px,100%);
-  height:100%;
-  margin:auto;
-  display:grid;
-  grid-template-columns:minmax(0,1fr) 330px;
-  gap:25px;
-  min-height:0;
-}
-
-.previewArea{
-  min-height:0;
-  display:flex;
-  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
   justify-content:center;
-  position:relative;
+  margin-top:20px;
 }
 
-.cardPreview{
-  width:min(360px,55vh);
-  aspect-ratio:2.5/3.5;
-  border-radius:22px;
+.cardGrid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(170px,1fr));
+  gap:18px;
+  max-width:1200px;
+  margin:auto;
+}
+
+.previewCard{
+  aspect-ratio:1/1;
+  border-radius:12%;
   position:relative;
   overflow:hidden;
-  box-shadow:0 30px 100px rgba(0,0,0,.6);
-  border:1px solid rgba(255,255,255,.25);
-  user-select:none;
-}
-
-.cardGlow{
-  position:absolute;
-  inset:-30%;
-  background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.12),transparent 70%);
-  transform:rotate(25deg);
-  pointer-events:none;
-}
-
-.qrCard{
-  background:var(--qr-bg,#fff);
-  color:#000;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-}
-
-.qrInner{
-  width:74%;
-  aspect-ratio:1;
-  background:#fff;
-  border:14px solid #fff;
-  padding:4px;
-  box-shadow:0 15px 40px rgba(0,0,0,.2);
-}
-
-.qrInner img{
-  width:100%;
-  height:100%;
-  object-fit:contain;
-  display:block;
-}
-
-.qrCaption{
-  position:absolute;
-  bottom:22px;
-  left:0;
-  right:0;
-  text-align:center;
-  font-size:10px;
-  font-weight:900;
-  letter-spacing:.2em;
-}
-
-.infoCard{
-  background:var(--info-bg,#151515);
-  color:var(--info-color,#fff);
-  text-align:center;
+  cursor:pointer;
+  border:1px solid rgba(255,255,255,.15);
+  box-shadow:0 15px 40px rgba(0,0,0,.35);
   display:flex;
   flex-direction:column;
+  justify-content:center;
   align-items:center;
-  justify-content:space-between;
-  padding:35px 20px;
+  text-align:center;
+  padding:20px;
 }
 
-.infoTitle{
-  font-size:clamp(17px,3vw,27px);
-  font-weight:800;
-  line-height:1.05;
-  max-width:95%;
-}
-
-.infoYear{
-  font-size:clamp(58px,10vw,105px);
-  line-height:.8;
-  font-weight:900;
-  letter-spacing:-.08em;
-  margin:auto 0;
-}
-
-.infoArtist{
-  font-size:13px;
+.previewCard .title{
+  font-size:14px;
   font-weight:700;
-  opacity:.75;
+  margin-bottom:8px;
 }
 
-.editorPanel{
+.previewCard .year{
+  font-size:42px;
+  font-weight:1000;
+  line-height:1;
+}
+
+.previewCard .artist{
+  font-size:13px;
+  margin-top:10px;
+}
+
+.designLayout{
+  display:grid;
+  grid-template-columns:320px 1fr;
+  height:calc(100vh - 70px);
+}
+
+.sidebar{
+  border-right:1px solid rgba(255,255,255,.09);
+  background:rgba(0,0,0,.28);
   overflow:auto;
-  min-height:0;
-  padding-right:5px;
+  padding:20px;
+}
+
+.sidebar h3{
+  margin:10px 0 15px;
 }
 
 .control{
-  margin-bottom:15px;
+  margin-bottom:16px;
 }
 
 .control label{
   display:block;
-  font-size:10px;
-  color:#888;
-  letter-spacing:.14em;
-  text-transform:uppercase;
+  font-size:12px;
+  color:#aaa;
   margin-bottom:7px;
 }
 
-.colorInput{
-  width:100%;
-  height:46px;
-  border:1px solid var(--line);
-  border-radius:13px;
-  background:#111;
-  padding:4px;
-}
-
-.select{
-  width:100%;
-  padding:13px;
-  border-radius:13px;
-  border:1px solid var(--line);
-  background:#090909;
-  color:white;
-}
-
-.scope{
+.colorRow{
   display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:7px;
-  margin-bottom:18px;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
 }
 
-.scope button{
-  padding:11px;
-  border-radius:12px;
-  border:1px solid var(--line);
-  background:#0b0b0b;
-  color:#aaa;
+.colorInput{
+  height:42px;
+  width:100%;
+  padding:0;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,.2);
+  background:transparent;
 }
 
-.scope button.active{
-  background:#fff;
-  color:#000;
-}
-
-.cardPicker{
+.designCanvas{
+  overflow:auto;
   display:flex;
-  gap:7px;
-  overflow-x:auto;
-  padding-bottom:10px;
+  justify-content:center;
+  align-items:center;
+  padding:40px;
+  background:
+    radial-gradient(circle at center,rgba(255,255,255,.05),transparent 55%);
+}
+
+.editorCard{
+  width:min(72vw,520px);
+  aspect-ratio:1/1;
+  border-radius:12%;
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 30px 100px rgba(0,0,0,.6);
+  border:1px solid rgba(255,255,255,.2);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  padding:45px;
+  user-select:none;
+}
+
+.editorCard .editTitle{
+  margin-top:10px;
+  font-weight:700;
+}
+
+.editorCard .editYear{
+  font-weight:1000;
+  line-height:1;
+  margin:auto 0;
+}
+
+.editorCard .editArtist{
   margin-bottom:15px;
 }
 
-.cardPick{
-  min-width:50px;
-  height:50px;
-  border:1px solid var(--line);
-  background:#101010;
-  color:white;
-  border-radius:11px;
+.cardNumber{
+  position:absolute;
+  top:15px;
+  left:15px;
+  color:rgba(255,255,255,.45);
+  font-size:11px;
 }
 
-.cardPick.active{
-  border:2px solid white;
+.stickerLayer{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
 }
 
-.fileLabel{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  border:1px dashed rgba(255,255,255,.25);
-  min-height:70px;
-  border-radius:15px;
-  color:#aaa;
+.sticker{
+  position:absolute;
+  pointer-events:auto;
+  user-select:none;
+  touch-action:none;
+  cursor:grab;
+  transform-origin:center;
+  font-size:50px;
+  line-height:1;
+  filter:drop-shadow(0 5px 10px rgba(0,0,0,.3));
+}
+
+.sticker.selected{
+  outline:2px dashed rgba(255,255,255,.8);
+  outline-offset:8px;
+}
+
+.stickerDelete{
+  position:absolute;
+  right:-8px;
+  top:-8px;
+  width:22px;
+  height:22px;
+  border-radius:50%;
+  background:#ff3658;
+  color:#fff;
   font-size:12px;
-  text-align:center;
-}
-
-.hidden{
   display:none;
-}
-
-.overviewGrid{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:13px;
-  max-height:60vh;
-  overflow:auto;
-  padding:8px;
-}
-
-.overviewCard{
-  aspect-ratio:2.5/3.5;
-  border-radius:13px;
-  overflow:hidden;
-  border:1px solid var(--line);
-  background:#151515;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
   align-items:center;
+  justify-content:center;
+  z-index:5;
+}
+
+.sticker.selected .stickerDelete{
+  display:flex;
+}
+
+.stickerTools{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:7px;
+}
+
+.stickerBtn{
+  min-height:50px;
+  border-radius:12px;
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.1);
+  color:#fff;
+  font-size:24px;
+}
+
+.imageBtn{
+  width:100%;
+  padding:13px;
+  border-radius:12px;
+  background:rgba(255,255,255,.08);
+  color:white;
+}
+
+.previewInfo{
   text-align:center;
-  padding:10px;
+  color:#aaa;
+  margin-top:15px;
 }
 
-.overviewCard strong{
-  font-size:28px;
-}
-
-.overviewCard span{
-  font-size:9px;
-  opacity:.7;
-  margin-top:5px;
-}
+/* BOX */
 
 .boxScreen{
-  width:min(1250px,100%);
-  height:100%;
-  margin:auto;
+  overflow:hidden;
+}
+
+.boxLayout{
   display:grid;
-  grid-template-columns:1fr 330px;
-  gap:30px;
-  min-height:0;
+  grid-template-columns:330px 1fr;
+  height:calc(100vh - 70px);
+}
+
+.boxControls{
+  padding:22px;
+  overflow:auto;
+  border-right:1px solid rgba(255,255,255,.08);
+  background:rgba(0,0,0,.28);
 }
 
 .boxStage{
   position:relative;
-  min-height:0;
+  overflow:hidden;
   display:flex;
   justify-content:center;
   align-items:center;
-  perspective:1100px;
-  overflow:hidden;
-}
-
-.box3d{
-  width:390px;
-  height:250px;
-  position:relative;
-  transform-style:preserve-3d;
-  transform:rotateX(-12deg) rotateY(-28deg);
-  cursor:grab;
-  user-select:none;
+  perspective:1400px;
   touch-action:none;
-  transition:transform .08s linear;
-}
-
-.box3d.dragging{
-  cursor:grabbing;
-  transition:none;
-}
-
-.boxFace{
-  position:absolute;
-  border:1px solid rgba(255,255,255,.25);
-  overflow:hidden;
   background:
-    linear-gradient(135deg,#171717,#050505);
-  box-shadow:
-    inset 0 0 35px rgba(255,255,255,.04),
-    0 25px 80px rgba(0,0,0,.45);
-}
-
-.boxFront{
-  width:390px;
-  height:250px;
-  transform:translateZ(95px);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  flex-direction:column;
-}
-
-.boxBack{
-  width:390px;
-  height:250px;
-  transform:rotateY(180deg) translateZ(95px);
-}
-
-.boxRight{
-  width:190px;
-  height:250px;
-  right:-95px;
-  transform:rotateY(90deg) translateZ(195px);
-}
-
-.boxLeft{
-  width:190px;
-  height:250px;
-  left:-95px;
-  transform:rotateY(-90deg) translateZ(195px);
-}
-
-.boxTop{
-  width:390px;
-  height:190px;
-  top:-95px;
-  transform:rotateX(90deg) translateZ(125px);
-}
-
-.boxBottom{
-  width:390px;
-  height:190px;
-  bottom:-95px;
-  transform:rotateX(-90deg) translateZ(125px);
-}
-
-.boxBrand{
-  font-size:56px;
-  font-weight:900;
-  letter-spacing:-.08em;
-  background:
-    linear-gradient(110deg,#fff,#ff8ddc,#fff,#8dfcff,#fff);
-  background-size:220%;
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
-  text-align:center;
-}
-
-.boxSub{
-  margin-top:15px;
-  font-size:13px;
-  letter-spacing:.18em;
-  text-transform:uppercase;
-  color:#aaa;
-  text-align:center;
-}
-
-.boxDecor{
-  position:absolute;
-  inset:15px;
-  border:1px solid rgba(255,255,255,.13);
-  pointer-events:none;
-}
-
-.boxPanel{
-  min-height:0;
-  overflow:auto;
+    radial-gradient(circle at center,rgba(255,255,255,.07),transparent 45%),
+    #050505;
 }
 
 .boxHint{
   position:absolute;
-  bottom:28px;
-  color:#777;
-  font-size:11px;
-  text-align:center;
+  top:22px;
+  left:50%;
+  transform:translateX(-50%);
+  color:#888;
+  font-size:13px;
+  pointer-events:none;
+  z-index:10;
+}
+
+.boxScene{
+  width:470px;
+  height:340px;
+  position:relative;
+  transform-style:preserve-3d;
+  cursor:grab;
+  transform:rotateX(-18deg) rotateY(-28deg) scale(1);
+}
+
+.boxScene.grabbing{
+  cursor:grabbing;
+}
+
+.box{
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:390px;
+  height:270px;
+  transform:translate(-50%,-50%);
+  transform-style:preserve-3d;
+}
+
+.boxPart{
+  position:absolute;
+  transform-style:preserve-3d;
+  border:1px solid rgba(255,255,255,.2);
+  box-shadow:inset 0 0 40px rgba(0,0,0,.15);
+}
+
+.boxBottom{
+  width:390px;
+  height:250px;
   left:0;
-  right:0;
+  top:25px;
+  background:linear-gradient(135deg,#171717,#343434);
+  transform:translateZ(0);
+}
+
+.boxBottomFront{
+  width:390px;
+  height:90px;
+  left:0;
+  bottom:-65px;
+  background:#222;
+  transform-origin:top;
+  transform:rotateX(-90deg);
+}
+
+.boxBottomBack{
+  width:390px;
+  height:90px;
+  left:0;
+  top:-65px;
+  background:#181818;
+  transform-origin:bottom;
+  transform:rotateX(90deg);
+}
+
+.boxBottomLeft{
+  width:90px;
+  height:250px;
+  left:-65px;
+  top:25px;
+  background:#1b1b1b;
+  transform-origin:right;
+  transform:rotateY(90deg);
+}
+
+.boxBottomRight{
+  width:90px;
+  height:250px;
+  right:-65px;
+  top:25px;
+  background:#292929;
+  transform-origin:left;
+  transform:rotateY(-90deg);
+}
+
+.boxLid{
+  width:410px;
+  height:270px;
+  left:-10px;
+  top:0;
+  background:
+    linear-gradient(135deg,rgba(255,255,255,.08),rgba(255,255,255,.015)),
+    #171717;
+  transform:translateZ(18px);
+  border-radius:4px;
+}
+
+.boxLid::before{
+  content:"";
+  position:absolute;
+  inset:10px;
+  border:1px solid rgba(255,255,255,.12);
+}
+
+.boxLogo{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  text-align:center;
+  padding:25px;
+  transform:translateZ(8px);
   pointer-events:none;
 }
 
-.finalActions{
+.boxLogo strong{
+  font-size:48px;
+  letter-spacing:5px;
+  font-weight:1000;
+  background:linear-gradient(100deg,#fff,#ff6ad5,#71e8ff,#fff);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+.boxLogo span{
+  margin-top:12px;
+  font-size:16px;
+  color:#ddd;
+  letter-spacing:2px;
+}
+
+.cardsInside{
+  position:absolute;
+  width:240px;
+  height:170px;
+  left:75px;
+  top:65px;
+  transform:translateZ(4px);
+  transform-style:preserve-3d;
+}
+
+.insideCard{
+  position:absolute;
+  width:170px;
+  height:170px;
+  border-radius:12%;
+  left:35px;
+  top:0;
+  background:linear-gradient(135deg,#fff,#bbb);
+  border:2px solid rgba(0,0,0,.4);
+  box-shadow:0 8px 18px rgba(0,0,0,.5);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:#111;
+  font-size:20px;
+  font-weight:900;
+}
+
+.insideCard:nth-child(1){
+  transform:translateZ(2px) translate(0,0);
+}
+.insideCard:nth-child(2){
+  transform:translateZ(4px) translate(7px,-5px);
+}
+.insideCard:nth-child(3){
+  transform:translateZ(6px) translate(14px,-10px);
+}
+.insideCard:nth-child(4){
+  transform:translateZ(8px) translate(21px,-15px);
+}
+.insideCard:nth-child(5){
+  transform:translateZ(10px) translate(28px,-20px);
+}
+
+.boxStickerLayer{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+}
+
+.boxSticker{
+  position:absolute;
+  font-size:55px;
+  pointer-events:auto;
+  cursor:grab;
+  user-select:none;
+}
+
+.boxSticker.selected{
+  outline:2px dashed white;
+  outline-offset:8px;
+}
+
+.boxSticker .remove{
+  display:none;
+  position:absolute;
+  top:-10px;
+  right:-10px;
+  width:23px;
+  height:23px;
+  border-radius:50%;
+  background:#ff3658;
+  color:#fff;
+  align-items:center;
+  justify-content:center;
+  font-size:12px;
+}
+
+.boxSticker.selected .remove{
+  display:flex;
+}
+
+.boxActions{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
+.stickerPicker{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:7px;
+}
+
+.stickerPicker button{
+  padding:12px 3px;
+  border-radius:10px;
+  background:rgba(255,255,255,.07);
+  color:white;
+  font-size:24px;
+}
+
+.footerButtons{
   display:flex;
   gap:10px;
-  flex-wrap:wrap;
-  margin-top:20px;
+  justify-content:center;
+  padding:18px;
+  border-top:1px solid rgba(255,255,255,.08);
+  background:rgba(0,0,0,.4);
 }
 
-.toast{
+.modal{
   position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.7);
+  backdrop-filter:blur(15px);
+  display:none;
+  align-items:center;
+  justify-content:center;
   z-index:100;
-  bottom:24px;
-  left:50%;
-  transform:translate(-50%,20px);
-  background:white;
-  color:black;
-  border-radius:999px;
-  padding:12px 18px;
-  font-size:12px;
-  font-weight:800;
-  opacity:0;
-  pointer-events:none;
-  transition:.25s;
+  padding:20px;
 }
 
-.toast.show{
-  opacity:1;
-  transform:translate(-50%,0);
+.modal.active{
+  display:flex;
+}
+
+.modalBox{
+  max-width:650px;
+  width:100%;
+  max-height:90vh;
+  overflow:auto;
+  background:#111;
+  border:1px solid rgba(255,255,255,.13);
+  border-radius:24px;
+  padding:25px;
+}
+
+.modalBox h3{
+  margin-top:0;
 }
 
 @media(max-width:850px){
-  .screen{
-    padding:22px;
-  }
 
   .topbar{
-    padding:0 18px;
+    padding:0 15px;
+  }
+
+  .content{
+    padding:22px 15px;
   }
 
   .countGrid{
-    grid-template-columns:1fr 1fr;
-  }
-
-  .songList{
-    height:calc(100dvh - 285px);
-  }
-
-  .songRow{
-    grid-template-columns:1fr 1fr 70px 40px;
-  }
-
-  .designChoice{
-    grid-template-columns:1fr;
-    overflow:auto;
-    max-height:68vh;
-  }
-
-  .editorLayout,
-  .boxScreen{
-    grid-template-columns:1fr;
-    grid-template-rows:minmax(0,1fr) auto;
-    gap:10px;
-  }
-
-  .editorPanel,
-  .boxPanel{
-    max-height:40%;
-  }
-
-  .cardPreview{
-    width:min(270px,50vh);
-  }
-
-  .overviewGrid{
-    grid-template-columns:repeat(3,1fr);
-    max-height:65vh;
-  }
-
-  .box3d{
-    transform:scale(.75) rotateX(-12deg) rotateY(-28deg);
-  }
-}
-
-@media(max-width:500px){
-  .title{
-    font-size:34px;
-  }
-
-  .panel{
-    padding:18px;
-  }
-
-  .songRow{
-    grid-template-columns:1fr 1fr 55px 38px;
-  }
-
-  .overviewGrid{
     grid-template-columns:repeat(2,1fr);
   }
 
-  .box3d{
-    transform:scale(.62) rotateX(-12deg) rotateY(-28deg);
+  .songRow{
+    grid-template-columns:1fr;
+  }
+
+  .songRow button{
+    width:100%;
+    height:40px;
+  }
+
+  .designLayout,
+  .boxLayout{
+    grid-template-columns:1fr;
+    grid-template-rows:auto 1fr;
+  }
+
+  .sidebar,
+  .boxControls{
+    max-height:270px;
+    border-right:0;
+    border-bottom:1px solid rgba(255,255,255,.1);
+  }
+
+  .editorCard{
+    width:min(90vw,500px);
+  }
+
+  .boxScene{
+    transform:rotateX(-15deg) rotateY(-25deg) scale(.7);
+  }
+
+  .boxStage{
+    min-height:500px;
   }
 }
+
+/* PRINT */
 
 @media print{
-  html,body{
+  body{
+    background:white!important;
+    color:black!important;
     overflow:visible;
-    background:white;
   }
 
-  body *{
-    visibility:hidden;
+  .screen{
+    position:static!important;
+    display:none!important;
   }
 
-  #printArea,
-  #printArea *{
-    visibility:visible;
+  #printScreen{
+    display:block!important;
   }
 
-  #printArea{
-    position:absolute;
-    inset:0;
-    display:grid;
-    grid-template-columns:repeat(2,1fr);
-    gap:10mm;
-    padding:10mm;
-    background:white;
+  .printPage{
+    width:100mm;
+    height:100mm;
+    page-break-after:always;
+    display:flex;
+    align-items:center;
+    justify-content:center;
   }
 
   .printCard{
-    width:85mm;
-    height:119mm;
-    border:1px solid #aaa;
-    border-radius:4mm;
-    overflow:hidden;
+    width:90mm;
+    height:90mm;
+    border:1px solid #222;
+    border-radius:8mm;
     display:flex;
     flex-direction:column;
-    justify-content:space-between;
     align-items:center;
-    padding:10mm 5mm;
+    justify-content:center;
     text-align:center;
-    color:#000;
-    background:#fff;
-    break-inside:avoid;
+    overflow:hidden;
   }
 
-  .printCard .printTitle{
+  .printCard .ptitle{
+    font-size:16pt;
+    font-weight:700;
+  }
+
+  .printCard .pyear{
+    font-size:48pt;
+    font-weight:1000;
+    line-height:1;
+    margin:10mm 0;
+  }
+
+  .printCard .partist{
     font-size:15pt;
-    font-weight:800;
-  }
-
-  .printCard .printYear{
-    font-size:45pt;
-    font-weight:900;
-  }
-
-  .printCard .printArtist{
-    font-size:10pt;
   }
 }
 </style>
@@ -960,1831 +883,1326 @@ button{
 
 <div class="app">
 
-<header class="topbar">
-  <div class="logo">MY CARDS</div>
-  <div class="step" id="stepLabel">START</div>
-</header>
-
 <!-- HOME -->
-<section class="screen active" id="home">
-  <div class="center hero">
-    <div class="eyebrow">MUSIC • DESIGN • YOUR GAME</div>
+<section id="home" class="screen active center">
+  <div class="hero">
     <h1>MY<br>CARDS</h1>
-    <p>
-      Erstelle dein eigenes Musik-Kartenspiel – von deinen Songs
-      über das Kartendesign bis zur fertigen Spielbox.
-    </p>
+    <p>Erstelle dein eigenes Musik-Kartenspiel.</p>
     <button class="primary" onclick="go('theme')">CREATE MY CARDS</button>
   </div>
 </section>
 
 <!-- THEME -->
-<section class="screen" id="theme">
-  <div class="center">
-    <h2 class="title">Was ist dein Thema?</h2>
-    <p class="subtitle">
-      Beschreibe deinen Musikstil. Zum Beispiel Techno, Hardcore,
-      Hardstyle, 2000er, Rock oder eine ganz eigene Mischung.
-    </p>
-
-    <div class="panel">
-      <label class="label">Dein Thema</label>
-      <input
-        id="themeInput"
-        class="input bigInput"
-        placeholder="z. B. Techno, Hardcore & Hardstyle"
-        autocomplete="off"
-      >
-    </div>
+<section id="theme" class="screen">
+  <div class="topbar">
+    <div class="logo">MY CARDS</div>
+    <button class="back" onclick="go('home')">← Zurück</button>
   </div>
 
-  <div class="nav">
-    <button class="secondary" onclick="go('home')">← BACK</button>
-    <button class="primary" onclick="saveTheme()">NEXT →</button>
+  <div class="content center">
+    <div class="hero">
+      <h2>Was ist dein Thema?</h2>
+      <p class="subtitle">
+        Zum Beispiel Techno, Hardcore, Hardstyle, 2000er oder Deutschrap.
+      </p>
+
+      <div class="field">
+        <input id="themeInput"
+               placeholder="z. B. Techno, Hardcore, Hardstyle">
+      </div>
+
+      <button class="primary" onclick="saveTheme()">WEITER</button>
+    </div>
   </div>
 </section>
 
 <!-- COUNT -->
-<section class="screen" id="count">
-  <div class="center">
-    <h2 class="title">Wie viele Karten?</h2>
-    <p class="subtitle">
-      Wähle die Größe deines Kartenspiels.
-    </p>
-
-    <div class="panel">
-      <div class="countGrid">
-        <button class="countBtn" onclick="setCount(20,this)">
-          20
-          <small>Karten</small>
-        </button>
-
-        <button class="countBtn" onclick="setCount(50,this)">
-          50
-          <small>Karten</small>
-        </button>
-
-        <button class="countBtn" onclick="setCount(100,this)">
-          100
-          <small>Karten</small>
-        </button>
-
-        <button class="countBtn" onclick="setCount(500,this)">
-          500
-          <small>Karten</small>
-        </button>
-      </div>
-
-      <div style="margin-top:15px">
-        <label class="label">Eigene Anzahl</label>
-        <input
-          id="customCount"
-          class="input"
-          type="number"
-          min="5"
-          max="500"
-          placeholder="z. B. 75"
-          oninput="customCountChanged()"
-        >
-      </div>
-    </div>
+<section id="count" class="screen">
+  <div class="topbar">
+    <div class="logo">MY CARDS</div>
+    <button class="back" onclick="go('theme')">← Zurück</button>
   </div>
 
-  <div class="nav">
-    <button class="secondary" onclick="go('theme')">← BACK</button>
-    <button class="primary" onclick="goSongs()">NEXT →</button>
+  <div class="content center">
+    <div class="hero">
+      <h2>Wie viele Karten?</h2>
+      <p class="subtitle">Wähle die Größe deines Kartenspiels.</p>
+
+      <div class="countGrid">
+        <button class="countButton" onclick="setCount(20)">20</button>
+        <button class="countButton" onclick="setCount(50)">50</button>
+        <button class="countButton" onclick="setCount(100)">100</button>
+        <button class="countButton" onclick="setCount(500)">500</button>
+      </div>
+
+      <div class="field">
+        <input id="customCount"
+               type="number"
+               min="5"
+               max="1000"
+               placeholder="Eigene Anzahl">
+      </div>
+
+      <button class="primary" onclick="setCustomCount()">WEITER</button>
+    </div>
   </div>
 </section>
 
 <!-- SONGS -->
-<section class="screen" id="songs">
-  <div class="center" style="height:100%">
-    <h2 class="title">Deine Songs</h2>
-    <p class="subtitle">
-      Gib mindestens 5 Songs vor. Titel, Artist und Jahr werden
-      anschließend für deine Karten übernommen.
-    </p>
-
-    <div class="panel" style="height:calc(100% - 115px)">
-      <div class="songList" id="songList"></div>
-
-      <button class="secondary addSong" onclick="addSong()">
-        + SONG HINZUFÜGEN
-      </button>
-
-      <div class="suggestionBox" id="suggestions"></div>
-    </div>
+<section id="songs" class="screen">
+  <div class="topbar">
+    <div class="logo">MY CARDS</div>
+    <button class="back" onclick="go('count')">← Zurück</button>
   </div>
 
-  <div class="nav">
-    <button class="secondary" onclick="go('count')">← BACK</button>
-    <button class="primary" onclick="finishSongs()">NEXT →</button>
+  <div class="content">
+    <div class="songList">
+      <h2>Deine Songs</h2>
+      <p class="subtitle">
+        Gib mindestens 5 Songs vor. Titel, Interpret und Jahr sind wichtig.
+      </p>
+
+      <div id="songRows"></div>
+
+      <div class="toolbar">
+        <button class="secondary" onclick="addSong()">+ Song hinzufügen</button>
+        <button class="secondary" onclick="suggestSongs()">✨ Songs vorschlagen</button>
+      </div>
+
+      <div id="suggestions" style="margin-top:30px"></div>
+
+      <div class="toolbar">
+        <button class="primary" onclick="createCards()">KARTEN ERSTELLEN</button>
+      </div>
+    </div>
   </div>
 </section>
 
 <!-- DESIGN MENU -->
-<section class="screen" id="designMenu">
-  <div class="center">
-    <h2 class="title">Design My Cards</h2>
-    <p class="subtitle">
-      Gestalte beide Seiten deiner Karten.
-    </p>
-
-    <div class="designChoice">
-
-      <button class="designCard" onclick="go('qrDesign')">
-        <h3>QR SIDE</h3>
-        <p>
-          Die QR-Seite deiner Karte. Hier kann der Spotify-QR-Code
-          platziert und das komplette Design verändert werden.
-        </p>
-
-        <div class="miniCard qrMini"></div>
-      </button>
-
-      <button class="designCard" onclick="go('infoDesign')">
-        <h3>INFO SIDE</h3>
-        <p>
-          Titel oben, Jahr groß in der Mitte und Artist unten.
-          Die Anordnung bleibt fest.
-        </p>
-
-        <div class="miniCard infoMini">
-          <div>TITEL</div>
-          <div class="y">2026</div>
-          <div>ARTIST</div>
-        </div>
-      </button>
-
-    </div>
+<section id="designMenu" class="screen">
+  <div class="topbar">
+    <div class="logo">MY CARDS</div>
+    <button class="back" onclick="go('songs')">← Zurück</button>
   </div>
 
-  <div class="nav">
-    <button class="secondary" onclick="go('songs')">← BACK</button>
-    <button class="primary" onclick="go('overview')">PREVIEW →</button>
+  <div class="content center">
+    <div class="hero">
+      <h2>Design My Cards</h2>
+      <p class="subtitle">
+        Gestalte deine Karten und danach deine eigene Verpackung.
+      </p>
+
+      <div class="toolbar">
+        <button class="primary" onclick="openCardDesigner()">DESIGN MY CARDS</button>
+        <button class="secondary" onclick="openBoxDesigner()">DESIGN MY BOX</button>
+      </div>
+    </div>
   </div>
 </section>
 
-<!-- QR DESIGN -->
-<section class="screen" id="qrDesign">
-
-  <div class="editorLayout">
-
-    <div class="previewArea">
-
-      <div
-        class="cardPreview qrCard"
-        id="qrPreview"
-      >
-        <div class="qrInner">
-          <img
-            id="qrImage"
-            alt="Spotify QR Code"
-          >
-        </div>
-
-        <div class="qrCaption">
-          SCAN TO PLAY
-        </div>
-
-        <div class="cardGlow"></div>
-      </div>
-
-    </div>
-
-    <aside class="editorPanel panel">
-
-      <div class="label">Karte auswählen</div>
-      <div class="cardPicker" id="qrCardPicker"></div>
-
-      <div class="scope">
-        <button id="qrAllBtn" class="active" onclick="setScope('all','qr')">
-          ALLE KARTEN
-        </button>
-        <button id="qrSingleBtn" onclick="setScope('single','qr')">
-          DIESE KARTE
-        </button>
-      </div>
-
-      <div class="control">
-        <label>Spotify Link</label>
-        <input
-          id="spotifyUrl"
-          class="input"
-          placeholder="Spotify-Link hier einfügen"
-          oninput="updateSpotify()"
-        >
-      </div>
-
-      <button
-        class="secondary"
-        style="width:100%;margin-bottom:15px"
-        onclick="openSpotifySearch()"
-      >
-        SPOTIFY SONG SUCHEN ↗
-      </button>
-
-      <div class="control">
-        <label>QR Hintergrund</label>
-        <input
-          type="color"
-          id="qrBg"
-          class="colorInput"
-          value="#ffffff"
-          onchange="applyQrDesign()"
-        >
-      </div>
-
-      <div class="control">
-        <label>QR Kartenhintergrund</label>
-        <select id="qrStyle" class="select" onchange="applyQrStyle()">
-          <option value="plain">Clean</option>
-          <option value="dark">Dark</option>
-          <option value="gradient">Iridescent</option>
-          <option value="pink">Pink Glow</option>
-          <option value="cyan">Cyan Glow</option>
-        </select>
-      </div>
-
-      <div class="control">
-        <label>Bild / Sticker</label>
-
-        <label class="fileLabel">
-          + Bild auswählen
-          <input
-            id="qrImageUpload"
-            class="hidden"
-            type="file"
-            accept="image/*"
-            onchange="uploadSticker(event,'qr')"
-          >
-        </label>
-      </div>
-
-      <button class="secondary" onclick="go('designMenu')">
-        ← DESIGN MENU
-      </button>
-
-    </aside>
+<!-- CARD DESIGN -->
+<section id="cardDesign" class="screen">
+  <div class="topbar">
+    <div class="logo">CARD DESIGN</div>
+    <button class="back" onclick="go('designMenu')">← Zurück</button>
   </div>
-</section>
 
-<!-- INFO DESIGN -->
-<section class="screen" id="infoDesign">
+  <div class="designLayout">
 
-  <div class="editorLayout">
+    <aside class="sidebar">
 
-    <div class="previewArea">
+      <h3>Karte auswählen</h3>
 
-      <div
-        class="cardPreview infoCard"
-        id="infoPreview"
-      >
-
-        <div class="infoTitle" id="previewTitle">
-          SONG TITEL
-        </div>
-
-        <div class="infoYear" id="previewYear">
-          2026
-        </div>
-
-        <div class="infoArtist" id="previewArtist">
-          ARTIST
-        </div>
-
-        <div class="cardGlow"></div>
-      </div>
-
-    </div>
-
-    <aside class="editorPanel panel">
-
-      <div class="label">Karte auswählen</div>
-      <div class="cardPicker" id="infoCardPicker"></div>
-
-      <div class="scope">
-        <button id="infoAllBtn" class="active" onclick="setScope('all','info')">
-          ALLE KARTEN
-        </button>
-        <button id="infoSingleBtn" onclick="setScope('single','info')">
-          DIESE KARTE
-        </button>
+      <div class="control">
+        <select id="cardSelect" onchange="selectCard(this.value)"></select>
       </div>
 
       <div class="control">
-        <label>Schriftart</label>
-        <select id="infoFont" class="select" onchange="applyInfoDesign()">
-          <option value="Inter">Inter</option>
-          <option value="Space Grotesk">Space Grotesk</option>
-          <option value="Orbitron">Orbitron</option>
-          <option value="Bebas Neue">Bebas Neue</option>
+        <label>Design anwenden auf</label>
+        <select id="designScope">
+          <option value="single">Nur diese Karte</option>
+          <option value="all">Alle Karten</option>
         </select>
       </div>
 
-      <div class="control">
-        <label>Schriftfarbe</label>
-        <input
-          type="color"
-          id="infoText"
-          class="colorInput"
-          value="#ffffff"
-          onchange="applyInfoDesign()"
-        >
-      </div>
+      <h3>Farben</h3>
 
       <div class="control">
         <label>Hintergrund</label>
-        <select id="infoStyle" class="select" onchange="applyInfoDesign()">
-          <option value="dark">Dark</option>
-          <option value="black">Black</option>
-          <option value="pink">Pink</option>
-          <option value="cyan">Cyan</option>
-          <option value="rainbow">Iridescent</option>
-          <option value="purple">Purple</option>
+        <div class="colorRow">
+          <input class="colorInput" id="bg1" type="color" value="#181818" onchange="updateDesign()">
+          <input class="colorInput" id="bg2" type="color" value="#353535" onchange="updateDesign()">
+          <input class="colorInput" id="bg3" type="color" value="#111111" onchange="updateDesign()">
+          <input class="colorInput" id="textColor" type="color" value="#ffffff" onchange="updateDesign()">
+        </div>
+      </div>
+
+      <div class="control">
+        <label>Gradient</label>
+        <select id="gradientType" onchange="updateDesign()">
+          <option value="linear">Linear</option>
+          <option value="radial">Radial</option>
+          <option value="diagonal">Diagonal</option>
+          <option value="none">Einfarbig</option>
         </select>
       </div>
 
-      <div class="control">
-        <label>Bild / Sticker</label>
-
-        <label class="fileLabel">
-          + Bild auswählen
-          <input
-            id="infoImageUpload"
-            class="hidden"
-            type="file"
-            accept="image/*"
-            onchange="uploadSticker(event,'info')"
-          >
-        </label>
-      </div>
-
-      <p style="font-size:11px;color:#777;line-height:1.5">
-        Die Anordnung bleibt fest:
-        <b>Titel oben</b> · <b>Jahr in der Mitte</b> ·
-        <b>Artist unten</b>.
-      </p>
-
-      <button class="secondary" onclick="go('designMenu')">
-        ← DESIGN MENU
-      </button>
-
-    </aside>
-  </div>
-</section>
-
-<!-- OVERVIEW -->
-<section class="screen" id="overview">
-
-  <div class="center" style="height:100%">
-    <h2 class="title">Deine Karten</h2>
-    <p class="subtitle">
-      Vorschau deines fertigen Kartenspiels.
-    </p>
-
-    <div class="panel" style="height:calc(100% - 110px)">
-      <div class="overviewGrid" id="overviewGrid"></div>
-
-      <div class="finalActions">
-        <button class="secondary" onclick="go('designMenu')">
-          ← DESIGN
-        </button>
-
-        <button class="primary" onclick="saveCards()">
-          SAVE MY CARDS
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <div class="nav">
-    <div></div>
-    <button class="primary" onclick="go('box')">
-      DESIGN MY BOX →
-    </button>
-  </div>
-
-</section>
-
-<!-- BOX -->
-<section class="screen" id="box">
-
-  <div class="boxScreen">
-
-    <div class="boxStage" id="boxStage">
-
-      <div
-        class="box3d"
-        id="box3d"
-      >
-
-        <div class="boxFace boxFront" id="boxFront">
-          <div class="boxDecor"></div>
-
-          <div
-            class="boxBrand"
-            id="boxBrand"
-          >
-            MY CARDS
-          </div>
-
-          <div
-            class="boxSub"
-            id="boxSub"
-          >
-            YOUR MUSIC · YOUR GAME
-          </div>
-        </div>
-
-        <div class="boxFace boxBack"></div>
-        <div class="boxFace boxRight"></div>
-        <div class="boxFace boxLeft"></div>
-        <div class="boxFace boxTop"></div>
-        <div class="boxFace boxBottom"></div>
-
-      </div>
-
-      <div class="boxHint">
-        ↔ BOX MIT FINGER / MAUS BEWEGEN
-      </div>
-
-    </div>
-
-    <aside class="boxPanel panel">
-
-      <h2 style="margin-top:0">Design My Box</h2>
-
-      <div class="control">
-        <label>Untertitel</label>
-        <input
-          id="boxSubtitle"
-          class="input"
-          value="YOUR MUSIC · YOUR GAME"
-          oninput="updateBox()"
-        >
-      </div>
-
-      <div class="control">
-        <label>Zusatztext</label>
-        <input
-          id="boxExtra"
-          class="input"
-          placeholder="z. B. TECHNO EDITION"
-          oninput="updateBox()"
-        >
-      </div>
+      <h3>Schrift</h3>
 
       <div class="control">
         <label>Schriftart</label>
-        <select
-          id="boxFont"
-          class="select"
-          onchange="updateBox()"
-        >
-          <option value="Inter">Inter</option>
-          <option value="Space Grotesk">Space Grotesk</option>
-          <option value="Orbitron">Orbitron</option>
-          <option value="Bebas Neue">Bebas Neue</option>
+        <select id="fontFamily" onchange="updateDesign()">
+          <option value="Arial,Helvetica,sans-serif">Arial</option>
+          <option value="Georgia,serif">Georgia</option>
+          <option value="Impact,Arial Black,sans-serif">Impact</option>
+          <option value="'Trebuchet MS',sans-serif">Trebuchet</option>
+          <option value="'Courier New',monospace">Courier</option>
+          <option value="Verdana,sans-serif">Verdana</option>
         </select>
       </div>
 
       <div class="control">
-        <label>Textfarbe</label>
-        <input
-          type="color"
-          id="boxText"
-          class="colorInput"
-          value="#ffffff"
-          onchange="updateBox()"
-        >
+        <label>Titelgröße</label>
+        <input id="titleSize" type="range" min="10" max="40" value="18" oninput="updateDesign()">
       </div>
 
       <div class="control">
-        <label>Box Design</label>
-        <select
-          id="boxStyle"
-          class="select"
-          onchange="updateBox()"
-        >
-          <option value="dark">Black</option>
-          <option value="pink">Pink / Black</option>
-          <option value="cyan">Cyan / Black</option>
-          <option value="purple">Purple / Black</option>
-          <option value="rainbow">Iridescent</option>
-          <option value="white">White</option>
-        </select>
+        <label>Jahreszahl</label>
+        <input id="yearSize" type="range" min="35" max="100" value="62" oninput="updateDesign()">
       </div>
 
       <div class="control">
-        <label>Box Bild / Sticker</label>
-
-        <label class="fileLabel">
-          + Bild auswählen
-          <input
-            id="boxImage"
-            class="hidden"
-            type="file"
-            accept="image/*"
-            onchange="uploadBoxImage(event)"
-          >
-        </label>
+        <label>Interpretgröße</label>
+        <input id="artistSize" type="range" min="10" max="35" value="17" oninput="updateDesign()">
       </div>
 
-      <div
-        id="boxExtraPreview"
-        style="
-          margin:12px 0;
-          text-align:center;
-          font-size:11px;
-          letter-spacing:.18em;
-          color:#888;
-          text-transform:uppercase;
-        "
-      ></div>
+      <h3>Sticker</h3>
 
-      <button
-        class="primary"
-        style="width:100%;margin-bottom:9px"
-        onclick="printCards()"
-      >
-        PRINT / PDF
-      </button>
+      <div class="stickerTools" id="cardStickerPicker"></div>
 
-      <button
-        class="secondary"
-        style="width:100%"
-        onclick="go('overview')"
-      >
-        ← ZURÜCK ZU DEN KARTEN
-      </button>
+      <div class="control" style="margin-top:12px">
+        <label>Eigene Grafik</label>
+        <input type="file" id="cardImageInput" accept="image/*" hidden onchange="addCardImage(event)">
+        <button class="imageBtn" onclick="document.getElementById('cardImageInput').click()">
+          + Bild hinzufügen
+        </button>
+      </div>
+
+      <div class="control">
+        <button class="secondary" style="width:100%" onclick="deleteSelectedSticker()">
+          Ausgewählten Sticker löschen
+        </button>
+      </div>
+
+      <div class="toolbar">
+        <button class="primary" onclick="saveCards()">SAVE MY CARDS</button>
+      </div>
 
     </aside>
+
+    <main class="designCanvas">
+      <div>
+        <div id="editorCard" class="editorCard">
+          <div class="cardNumber" id="cardNumber"></div>
+
+          <div class="editTitle" id="editTitle"></div>
+
+          <div class="editYear" id="editYear"></div>
+
+          <div class="editArtist" id="editArtist"></div>
+
+          <div class="stickerLayer" id="stickerLayer"></div>
+        </div>
+
+        <div class="previewInfo">
+          Sticker mit Finger/Maus ziehen • X zum Löschen
+        </div>
+      </div>
+    </main>
 
   </div>
 </section>
 
-<div class="toast" id="toast"></div>
+<!-- BOX DESIGN -->
+<section id="box" class="screen boxScreen">
 
-<!-- PRINT AREA -->
-<div id="printArea" style="display:none"></div>
+  <div class="topbar">
+    <div class="logo">MY CARDS — BOX</div>
+    <button class="back" onclick="go('designMenu')">← Zurück</button>
+  </div>
+
+  <div class="boxLayout">
+
+    <aside class="boxControls">
+
+      <h3>Meine Verpackung</h3>
+
+      <div class="control">
+        <label>Name</label>
+        <input id="boxTitle" value="MY CARDS" oninput="updateBox()">
+      </div>
+
+      <div class="control">
+        <label>Untertitel</label>
+        <input id="boxSubtitle" value="MUSIC CARD GAME" oninput="updateBox()">
+      </div>
+
+      <h3>Farben</h3>
+
+      <div class="control">
+        <label>Boxfarben</label>
+        <div class="colorRow">
+          <input class="colorInput" id="boxColor1" type="color" value="#161616" onchange="updateBox()">
+          <input class="colorInput" id="boxColor2" type="color" value="#343434" onchange="updateBox()">
+          <input class="colorInput" id="boxColor3" type="color" value="#111111" onchange="updateBox()">
+          <input class="colorInput" id="boxTextColor" type="color" value="#ffffff" onchange="updateBox()">
+        </div>
+      </div>
+
+      <div class="control">
+        <label>Box-Gradient</label>
+        <select id="boxGradient" onchange="updateBox()">
+          <option value="linear">Linear</option>
+          <option value="radial">Radial</option>
+          <option value="diagonal">Diagonal</option>
+        </select>
+      </div>
+
+      <h3>Schrift</h3>
+
+      <div class="control">
+        <label>Schriftart</label>
+        <select id="boxFont" onchange="updateBox()">
+          <option value="Arial,Helvetica,sans-serif">Arial</option>
+          <option value="Impact,Arial Black,sans-serif">Impact</option>
+          <option value="Georgia,serif">Georgia</option>
+          <option value="Verdana,sans-serif">Verdana</option>
+          <option value="'Courier New',monospace">Courier</option>
+        </select>
+      </div>
+
+      <div class="control">
+        <label>Logo-Größe</label>
+        <input id="boxLogoSize" type="range" min="25" max="80" value="48" oninput="updateBox()">
+      </div>
+
+      <h3>Sticker</h3>
+
+      <div class="stickerPicker" id="boxStickerPicker"></div>
+
+      <div class="control" style="margin-top:12px">
+        <input type="file" id="boxImageInput" accept="image/*" hidden onchange="addBoxImage(event)">
+        <button class="imageBtn" onclick="document.getElementById('boxImageInput').click()">
+          + Eigenes Bild
+        </button>
+      </div>
+
+      <div class="control">
+        <button class="secondary" style="width:100%" onclick="removeSelectedBoxSticker()">
+          Sticker löschen
+        </button>
+      </div>
+
+      <div class="boxActions">
+        <button class="secondary" onclick="resetBoxRotation()">Ansicht zurücksetzen</button>
+        <button class="secondary" onclick="zoomBox(-.1)">−</button>
+        <button class="secondary" onclick="zoomBox(.1)">+</button>
+      </div>
+
+      <div class="toolbar">
+        <button class="primary" onclick="saveBox()">BOX SPEICHERN</button>
+      </div>
+
+    </aside>
+
+    <main class="boxStage" id="boxStage">
+
+      <div class="boxHint">
+        ↔ Box mit Finger oder Maus ziehen
+      </div>
+
+      <div id="boxScene" class="boxScene">
+
+        <div id="boxObject" class="box">
+
+          <div class="boxPart boxBottom"></div>
+          <div class="boxPart boxBottomFront"></div>
+          <div class="boxPart boxBottomBack"></div>
+          <div class="boxPart boxBottomLeft"></div>
+          <div class="boxPart boxBottomRight"></div>
+
+          <div class="boxPart boxLid">
+
+            <div class="boxLogo">
+              <strong id="boxLogoText">MY CARDS</strong>
+              <span id="boxSubtitleText">MUSIC CARD GAME</span>
+            </div>
+
+            <div class="boxStickerLayer" id="boxStickerLayer"></div>
+
+          </div>
+
+          <div class="cardsInside">
+            <div class="insideCard">MY</div>
+            <div class="insideCard">CARDS</div>
+            <div class="insideCard">MY</div>
+            <div class="insideCard">CARDS</div>
+            <div class="insideCard">MY</div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+
+</section>
+
+<!-- OVERVIEW -->
+<section id="overview" class="screen">
+  <div class="topbar">
+    <div class="logo">MY CARDS</div>
+    <button class="back" onclick="go('designMenu')">← Zurück</button>
+  </div>
+
+  <div class="content">
+
+    <div style="max-width:1200px;margin:auto">
+      <h2>Dein Kartenspiel</h2>
+      <p class="subtitle">Alle Karten wurden erstellt.</p>
+
+      <div id="overviewGrid" class="cardGrid"></div>
+
+      <div class="footerButtons">
+        <button class="secondary" onclick="openCardDesigner()">Karten bearbeiten</button>
+        <button class="secondary" onclick="openBoxDesigner()">Box bearbeiten</button>
+        <button class="primary" onclick="printCards()">DRUCKEN / PDF</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PRINT -->
+<section id="printScreen" class="screen">
+  <div id="printPages"></div>
+</section>
 
 </div>
 
 <script>
-/* =========================================================
-   MY CARDS
-   ========================================================= */
 
 const state = {
-  page:"home",
   theme:"",
   count:20,
+  songs:[],
+  cards:[],
+  selectedCard:0,
+  selectedSticker:null,
+  selectedBoxSticker:null,
+  box:{
+    title:"MY CARDS",
+    subtitle:"MUSIC CARD GAME",
+    color1:"#161616",
+    color2:"#343434",
+    color3:"#111111",
+    textColor:"#ffffff",
+    gradient:"linear",
+    font:"Arial,Helvetica,sans-serif",
+    logoSize:48,
+    stickers:[]
+  }
+};
 
-  songs:[
+const stickerSets = {
+  techno:["⚡","✦","◈","◉","〰","✧","⬡","♫","♬","☄","✺","✹"],
+  hardcore:["⚡","🔥","☠","💥","⛓","★","☢","🖤","✦","💣","♠","⚙"],
+  hardstyle:["⚡","🔥","✦","💿","🎧","★","🔊","💥","◈","✹","⚙","♫"],
+  party:["🎉","🎧","🪩","⭐","✨","💿","🎵","🔥","🥳","💜","💙","💖"],
+  default:["✦","★","⚡","♫","♬","◈","✧","◆","✹","☄","◎","✺"]
+};
+
+function go(id){
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+  const el=document.getElementById(id);
+  if(el) el.classList.add("active");
+}
+
+function saveTheme(){
+  const value=document.getElementById("themeInput").value.trim();
+
+  if(!value){
+    alert("Bitte gib zuerst ein Thema ein.");
+    return;
+  }
+
+  state.theme=value;
+  go("count");
+}
+
+function setCount(n){
+  state.count=n;
+  initializeSongs();
+  go("songs");
+}
+
+function setCustomCount(){
+  const n=parseInt(document.getElementById("customCount").value);
+
+  if(!n || n<5 || n>1000){
+    alert("Bitte gib eine Zahl zwischen 5 und 1000 ein.");
+    return;
+  }
+
+  state.count=n;
+  initializeSongs();
+  go("songs");
+}
+
+function initializeSongs(){
+
+  if(state.songs.length>=5) return;
+
+  state.songs=[
     {title:"",artist:"",year:""},
     {title:"",artist:"",year:""},
     {title:"",artist:"",year:""},
     {title:"",artist:"",year:""},
     {title:"",artist:"",year:""}
-  ],
+  ];
 
-  cards:[],
-  selected:0,
-
-  qrScope:"all",
-  infoScope:"all",
-
-  qr:{
-    bg:"#ffffff",
-    style:"plain"
-  },
-
-  info:{
-    font:"Inter",
-    text:"#ffffff",
-    style:"dark"
-  },
-
-  box:{
-    subtitle:"YOUR MUSIC · YOUR GAME",
-    extra:"",
-    font:"Inter",
-    text:"#ffffff",
-    style:"dark",
-    image:null
-  }
-};
-
-
-/* =========================================================
-   NAVIGATION
-   ========================================================= */
-
-const pages = [
-  "home",
-  "theme",
-  "count",
-  "songs",
-  "designMenu",
-  "qrDesign",
-  "infoDesign",
-  "overview",
-  "box"
-];
-
-const labels = {
-  home:"START",
-  theme:"01 / THEME",
-  count:"02 / CARDS",
-  songs:"03 / SONGS",
-  designMenu:"04 / DESIGN",
-  qrDesign:"05 / QR SIDE",
-  infoDesign:"06 / INFO SIDE",
-  overview:"07 / PREVIEW",
-  box:"08 / BOX"
-};
-
-function go(page){
-
-  document.querySelectorAll(".screen").forEach(s=>{
-    s.classList.remove("active");
-  });
-
-  const el=document.getElementById(page);
-
-  if(el){
-    el.classList.add("active");
-  }
-
-  state.page=page;
-
-  document.getElementById("stepLabel").textContent =
-    labels[page] || "";
-
-  if(page==="songs"){
-    renderSongs();
-  }
-
-  if(page==="qrDesign"){
-    renderCardPickers();
-    updateQrPreview();
-  }
-
-  if(page==="infoDesign"){
-    renderCardPickers();
-    updateInfoPreview();
-  }
-
-  if(page==="overview"){
-    renderOverview();
-  }
-
-  if(page==="box"){
-    updateBox();
-  }
+  renderSongRows();
 }
-
-
-/* =========================================================
-   THEME
-   ========================================================= */
-
-function saveTheme(){
-
-  const value=document.getElementById("themeInput").value.trim();
-
-  if(!value){
-    toast("Bitte zuerst ein Thema eingeben.");
-    return;
-  }
-
-  state.theme=value;
-
-  go("count");
-}
-
-
-/* =========================================================
-   CARD COUNT
-   ========================================================= */
-
-function setCount(n,button){
-
-  state.count=n;
-
-  document.querySelectorAll(".countBtn")
-    .forEach(b=>b.classList.remove("selected"));
-
-  button.classList.add("selected");
-
-  document.getElementById("customCount").value="";
-}
-
-function customCountChanged(){
-
-  const value=parseInt(
-    document.getElementById("customCount").value
-  );
-
-  if(value>=5 && value<=500){
-
-    state.count=value;
-
-    document.querySelectorAll(".countBtn")
-      .forEach(b=>b.classList.remove("selected"));
-  }
-}
-
-function goSongs(){
-
-  const custom=parseInt(
-    document.getElementById("customCount").value
-  );
-
-  if(custom>=5 && custom<=500){
-    state.count=custom;
-  }
-
-  if(!state.count || state.count<5){
-    toast("Bitte mindestens 5 Karten auswählen.");
-    return;
-  }
-
-  go("songs");
-}
-
-
-/* =========================================================
-   SONGS
-   ========================================================= */
 
 function addSong(){
-
   state.songs.push({
     title:"",
     artist:"",
     year:""
   });
 
-  renderSongs();
+  renderSongRows();
 }
 
-function removeSong(index){
-
+function removeSong(i){
   if(state.songs.length<=5){
-    toast("Du brauchst mindestens 5 Songs.");
+    alert("Mindestens 5 Songs werden benötigt.");
     return;
   }
 
-  state.songs.splice(index,1);
-  renderSongs();
+  state.songs.splice(i,1);
+  renderSongRows();
 }
 
-function updateSong(index,field,value){
+function renderSongRows(){
 
-  state.songs[index][field]=value;
+  const container=document.getElementById("songRows");
+
+  container.innerHTML=state.songs.map((s,i)=>`
+    <div class="songRow">
+      <input placeholder="Songtitel"
+             value="${escapeHtml(s.title)}"
+             oninput="state.songs[${i}].title=this.value">
+
+      <input placeholder="Interpret"
+             value="${escapeHtml(s.artist)}"
+             oninput="state.songs[${i}].artist=this.value">
+
+      <input type="number"
+             placeholder="Jahr"
+             value="${escapeHtml(s.year)}"
+             oninput="state.songs[${i}].year=this.value">
+
+      <button class="danger" onclick="removeSong(${i})">×</button>
+    </div>
+  `).join("");
 }
 
-function renderSongs(){
+function escapeHtml(v){
+  return String(v||"")
+    .replaceAll("&","&amp;")
+    .replaceAll("<","&lt;")
+    .replaceAll(">","&gt;")
+    .replaceAll('"',"&quot;");
+}
 
-  const list=document.getElementById("songList");
+function suggestSongs(){
 
-  list.innerHTML="";
+  const theme=state.theme.toLowerCase();
 
-  state.songs.forEach((song,index)=>{
+  let suggestions=[];
 
-    const row=document.createElement("div");
-    row.className="songRow";
+  if(theme.includes("hardcore") || theme.includes("hardstyle") || theme.includes("techno")){
 
-    row.innerHTML=`
-      <input
-        class="input"
-        placeholder="Titel"
-        value="${escapeHtml(song.title)}"
-        oninput="updateSong(${index},'title',this.value)"
-      >
+    suggestions=[
+      ["Move It","Lekkerfaces & Noxiouz","2026"],
+      ["Lean On","Yoshiko","2026"],
+      ["Power of the Tribe","Sound Rush","2024"],
+      ["J’adore Hardcore","Scooter","2009"],
+      ["The Alarm","The Saints","2024"],
+      ["Get Wasted","Brennan Heart","2007"],
+      ["Survival Of The Fittest","Coone","2014"],
+      ["One Tribe","KELTEK, Phuture Noize & Sefa","2019"]
+    ];
 
-      <input
-        class="input"
-        placeholder="Artist"
-        value="${escapeHtml(song.artist)}"
-        oninput="updateSong(${index},'artist',this.value)"
-      >
+  }else if(theme.includes("party") || theme.includes("dance")){
 
-      <input
-        class="input"
-        placeholder="Jahr"
-        type="number"
-        min="1900"
-        max="2100"
-        value="${escapeHtml(song.year)}"
-        oninput="updateSong(${index},'year',this.value)"
-      >
+    suggestions=[
+      ["Levels","Avicii","2010"],
+      ["Titanium","David Guetta ft. Sia","2011"],
+      ["Animals","Martin Garrix","2013"],
+      ["One More Time","Daft Punk","2000"],
+      ["Infinity 2008","Guru Josh Project","2007"]
+    ];
 
-      <button
-        class="iconBtn"
-        onclick="removeSong(${index})"
-      >
-        ×
-      </button>
-    `;
+  }else{
 
-    list.appendChild(row);
+    suggestions=[
+      ["Blinding Lights","The Weeknd","2019"],
+      ["As It Was","Harry Styles","2022"],
+      ["Bad Guy","Billie Eilish","2019"],
+      ["Uptown Funk","Mark Ronson ft. Bruno Mars","2014"],
+      ["Wake Me Up","Avicii","2013"]
+    ];
+  }
+
+  document.getElementById("suggestions").innerHTML=`
+    <h3>✨ Vorschläge passend zu „${escapeHtml(state.theme)}“</h3>
+    <div class="cardGrid">
+      ${suggestions.map((s,i)=>`
+        <button class="secondary"
+                style="text-align:left;padding:15px"
+                onclick="useSuggestion(${i},${JSON.stringify(s).replaceAll('"','&quot;')})">
+          <strong>${escapeHtml(s[0])}</strong><br>
+          <small>${escapeHtml(s[1])} · ${escapeHtml(s[2])}</small>
+        </button>
+      `).join("")}
+    </div>
+  `;
+}
+
+function useSuggestion(i,data){
+  const [title,artist,year]=data;
+
+  state.songs.push({
+    title,
+    artist,
+    year
   });
 
-  renderSuggestions();
+  renderSongRows();
 }
 
+function createCards(){
 
-/* =========================================================
-   SONG SUGGESTIONS
-   ========================================================= */
-
-const pools = {
-
-  techno:[
-    ["Innerbloom","RÜFÜS DU SOL","2015"],
-    ["Opus","Eric Prydz","2015"],
-    ["Pjanoo","Eric Prydz","2008"],
-    ["Glue","Bicep","2017"],
-    ["Losing It","FISHER","2018"],
-    ["Spastik","Plastikman","1993"],
-    ["Marea (we've lost dancing)","Fred again..","2021"],
-    ["Turn On The Lights again..","Fred again.. & Swedish House Mafia","2022"],
-    ["Satisfaction","Benny Benassi","2002"],
-    ["Kernkraft 400","Zombie Nation","1999"]
-  ],
-
-  hardstyle:[
-    ["Year Of Summer","Wildstylez","2012"],
-    ["Lose My Mind","Brennan Heart & Wildstylez","2012"],
-    ["Imaginary","Brennan Heart","2013"],
-    ["Dragonborn","Headhunterz","2012"],
-    ["The Sacrifice","Headhunterz","2011"],
-    ["Tonight","Headhunterz","2013"],
-    ["Bella Nova","Coone","2011"],
-    ["The Sound Of The Underground","DJ Isaac","2022"]
-  ],
-
-  hardcore:[
-    ["The Edge","Angerfist","2019"],
-    ["Raise Your Fist","Angerfist","2014"],
-    ["Mastah Of Shock","Tha Playah","2007"],
-    ["Broken","N-Vitral","2018"],
-    ["Bass Ex Machina","N-Vitral","2019"],
-    ["Deathmachine","Miss K8","2018"]
-  ],
-
-  rock:[
-    ["Do I Wanna Know?","Arctic Monkeys","2013"],
-    ["R U Mine?","Arctic Monkeys","2012"],
-    ["Seven Nation Army","The White Stripes","2003"],
-    ["Mr. Brightside","The Killers","2003"],
-    ["Take Me Out","Franz Ferdinand","2004"],
-    ["Sex On Fire","Kings Of Leon","2008"]
-  ],
-
-  pop:[
-    ["Blinding Lights","The Weeknd","2019"],
-    ["Levitating","Dua Lipa","2020"],
-    ["As It Was","Harry Styles","2022"],
-    ["Bad Guy","Billie Eilish","2019"],
-    ["Watermelon Sugar","Harry Styles","2019"]
-  ],
-
-  party:[
-    ["Sandstorm","Darude","1999"],
-    ["Animals","Martin Garrix","2013"],
-    ["Levels","Avicii","2010"],
-    ["Freed From Desire","Gala","1996"],
-    ["Everytime We Touch","Cascada","2005"],
-    ["Infinity 2008","Guru Josh Project","2007"]
-  ]
-};
-
-function getPool(){
-
-  const text=(
-    state.theme+" "+
-    state.songs.map(s=>s.title+" "+s.artist).join(" ")
-  ).toLowerCase();
-
-  let pool=[];
-
-  if(
-    text.includes("hardstyle") ||
-    text.includes("hard style")
-  ){
-    pool=pool.concat(pools.hardstyle);
-  }
-
-  if(text.includes("hardcore")){
-    pool=pool.concat(pools.hardcore);
-  }
-
-  if(
-    text.includes("techno") ||
-    text.includes("tech house") ||
-    text.includes("electronic") ||
-    text.includes("edm")
-  ){
-    pool=pool.concat(pools.techno);
-  }
-
-  if(
-    text.includes("rock") ||
-    text.includes("indie")
-  ){
-    pool=pool.concat(pools.rock);
-  }
-
-  if(text.includes("pop")){
-    pool=pool.concat(pools.pop);
-  }
-
-  if(
-    text.includes("party") ||
-    text.includes("90") ||
-    text.includes("2000")
-  ){
-    pool=pool.concat(pools.party);
-  }
-
-  if(pool.length===0){
-    pool=pools.techno.concat(pools.party);
-  }
-
-  return pool;
-}
-
-function renderSuggestions(){
-
-  const box=document.getElementById("suggestions");
-
-  box.innerHTML="";
-
-  const pool=getPool();
-
-  pool.slice(0,10).forEach(song=>{
-
-    const button=document.createElement("button");
-
-    button.className="suggestion";
-
-    button.textContent=
-      `${song[0]} — ${song[1]} (${song[2]})`;
-
-    button.onclick=()=>{
-
-      const empty=state.songs.findIndex(
-        s=>!s.title.trim()
-      );
-
-      if(empty!==-1){
-        state.songs[empty]={
-          title:song[0],
-          artist:song[1],
-          year:song[2]
-        };
-      }else{
-        state.songs.push({
-          title:song[0],
-          artist:song[1],
-          year:song[2]
-        });
-      }
-
-      renderSongs();
-    };
-
-    box.appendChild(button);
-  });
-}
-
-function finishSongs(){
-
-  const valid=state.songs.filter(s=>
+  const valid=state.songs.filter(s =>
     s.title.trim() &&
     s.artist.trim() &&
-    s.year.trim()
+    s.year
   );
 
   if(valid.length<5){
-    toast("Bitte mindestens 5 vollständige Songs eingeben.");
+    alert("Bitte mindestens 5 vollständige Songs eingeben.");
     return;
   }
 
-  state.songs=valid;
+  state.cards=[];
 
-  buildCards();
+  for(let i=0;i<state.count;i++){
+
+    const song=valid[i%valid.length];
+
+    state.cards.push({
+      title:song.title,
+      artist:song.artist,
+      year:song.year,
+      qr:"https://open.spotify.com/search/"+encodeURIComponent(song.title+" "+song.artist),
+
+      design:{
+        bg1:"#181818",
+        bg2:"#353535",
+        bg3:"#111111",
+        textColor:"#ffffff",
+        gradient:"linear",
+        font:"Arial,Helvetica,sans-serif",
+        titleSize:18,
+        yearSize:62,
+        artistSize:17,
+        stickers:[]
+      }
+    });
+  }
+
+  state.selectedCard=0;
+
+  buildStickerPickers();
 
   go("designMenu");
 }
 
+function openCardDesigner(){
 
-/* =========================================================
-   BUILD CARDS
-   ========================================================= */
-
-function buildCards(){
-
-  const source=[...state.songs];
-
-  const pool=getPool();
-
-  let extraIndex=0;
-
-  while(
-    source.length<state.count &&
-    extraIndex<5000
-  ){
-
-    const candidate=pool[
-      extraIndex % pool.length
-    ];
-
-    const exists=source.some(s=>
-      s.title.toLowerCase()===candidate[0].toLowerCase() &&
-      s.artist.toLowerCase()===candidate[1].toLowerCase()
-    );
-
-    if(!exists){
-
-      source.push({
-        title:candidate[0],
-        artist:candidate[1],
-        year:candidate[2]
-      });
-    }
-
-    extraIndex++;
-
-    if(extraIndex>pool.length*20){
-      break;
-    }
+  if(!state.cards.length){
+    alert("Erstelle zuerst deine Karten.");
+    return;
   }
 
-  while(source.length<state.count){
+  populateCardSelect();
+  loadSelectedCard();
+  go("cardDesign");
+}
 
-    const base=state.songs[
-      (source.length-state.songs.length) %
-      state.songs.length
-    ];
+function populateCardSelect(){
 
-    source.push({...base});
+  const select=document.getElementById("cardSelect");
+
+  select.innerHTML=state.cards.map((c,i)=>
+    `<option value="${i}">Karte ${i+1} — ${escapeHtml(c.title)}</option>`
+  ).join("");
+
+  select.value=state.selectedCard;
+}
+
+function selectCard(i){
+  state.selectedCard=parseInt(i);
+  loadSelectedCard();
+}
+
+function loadSelectedCard(){
+
+  const card=state.cards[state.selectedCard];
+
+  document.getElementById("cardSelect").value=state.selectedCard;
+
+  document.getElementById("bg1").value=card.design.bg1;
+  document.getElementById("bg2").value=card.design.bg2;
+  document.getElementById("bg3").value=card.design.bg3;
+  document.getElementById("textColor").value=card.design.textColor;
+  document.getElementById("gradientType").value=card.design.gradient;
+  document.getElementById("fontFamily").value=card.design.font;
+  document.getElementById("titleSize").value=card.design.titleSize;
+  document.getElementById("yearSize").value=card.design.yearSize;
+  document.getElementById("artistSize").value=card.design.artistSize;
+
+  state.selectedSticker=null;
+
+  renderEditor();
+}
+
+function getBackground(d){
+
+  if(d.gradient==="none"){
+    return d.bg1;
   }
 
-  state.cards=source.slice(0,state.count).map(
-    (song,index)=>({
+  if(d.gradient==="radial"){
+    return `radial-gradient(circle at center,${d.bg1},${d.bg2},${d.bg3})`;
+  }
 
-      id:index+1,
+  if(d.gradient==="diagonal"){
+    return `linear-gradient(135deg,${d.bg1},${d.bg2},${d.bg3})`;
+  }
 
-      title:song.title,
-      artist:song.artist,
-      year:song.year,
-
-      qrUrl:"",
-
-      qrBg:state.qr.bg,
-      qrStyle:state.qr.style,
-
-      infoFont:state.info.font,
-      infoText:state.info.text,
-      infoStyle:state.info.style,
-
-      qrSticker:null,
-      infoSticker:null
-    })
-  );
+  return `linear-gradient(135deg,${d.bg1},${d.bg2},${d.bg3})`;
 }
 
+function renderEditor(){
 
-/* =========================================================
-   QR
-   ========================================================= */
+  const card=state.cards[state.selectedCard];
+  const d=card.design;
 
-function spotifySearchUrl(song){
+  const editor=document.getElementById("editorCard");
 
-  const query=encodeURIComponent(
-    `${song.title} ${song.artist}`
-  );
+  editor.style.background=getBackground(d);
+  editor.style.color=d.textColor;
+  editor.style.fontFamily=d.font;
 
-  return `https://open.spotify.com/search/${query}`;
+  document.getElementById("cardNumber").textContent=
+    "CARD "+(state.selectedCard+1);
+
+  document.getElementById("editTitle").textContent=card.title;
+  document.getElementById("editYear").textContent=card.year;
+  document.getElementById("editArtist").textContent=card.artist;
+
+  document.getElementById("editTitle").style.fontSize=d.titleSize+"px";
+  document.getElementById("editYear").style.fontSize=d.yearSize+"px";
+  document.getElementById("editArtist").style.fontSize=d.artistSize+"px";
+
+  renderStickers();
 }
 
-function getCard(index){
+function updateDesign(){
 
-  return state.cards[
-    Math.max(
-      0,
-      Math.min(index,state.cards.length-1)
-    )
-  ];
-}
+  const selected=state.selectedCard;
+  const card=state.cards[selected];
 
-function updateSpotify(){
+  const design={
+    bg1:document.getElementById("bg1").value,
+    bg2:document.getElementById("bg2").value,
+    bg3:document.getElementById("bg3").value,
+    textColor:document.getElementById("textColor").value,
+    gradient:document.getElementById("gradientType").value,
+    font:document.getElementById("fontFamily").value,
+    titleSize:+document.getElementById("titleSize").value,
+    yearSize:+document.getElementById("yearSize").value,
+    artistSize:+document.getElementById("artistSize").value,
+    stickers:card.design.stickers || []
+  };
 
-  const value=
-    document.getElementById("spotifyUrl").value.trim();
+  const scope=document.getElementById("designScope").value;
 
-  if(!state.cards.length)return;
-
-  const card=getCard(state.selected);
-
-  if(state.qrScope==="all"){
+  if(scope==="all"){
 
     state.cards.forEach(c=>{
-      c.qrUrl=value;
+      c.design={
+        ...structuredClone(design),
+        stickers:structuredClone(c.design.stickers||[])
+      };
     });
 
   }else{
 
-    card.qrUrl=value;
+    card.design=design;
   }
 
-  updateQrPreview();
+  renderEditor();
 }
 
-function openSpotifySearch(){
+function buildStickerPickers(){
 
-  const card=getCard(state.selected);
+  const theme=state.theme.toLowerCase();
 
-  if(!card)return;
+  let set=stickerSets.default;
 
-  const url=spotifySearchUrl(card);
+  if(theme.includes("hardcore")) set=stickerSets.hardcore;
+  else if(theme.includes("hardstyle")) set=stickerSets.hardstyle;
+  else if(theme.includes("techno")) set=stickerSets.techno;
+  else if(theme.includes("party")) set=stickerSets.party;
 
-  window.open(url,"_blank");
+  document.getElementById("cardStickerPicker").innerHTML=set.map(x=>
+    `<button class="stickerBtn" onclick="addCardSticker('${x}')">${x}</button>`
+  ).join("");
+
+  document.getElementById("boxStickerPicker").innerHTML=set.map(x=>
+    `<button onclick="addBoxSticker('${x}')">${x}</button>`
+  ).join("");
 }
 
-function makeQrUrl(url){
+function addCardSticker(symbol){
 
-  if(!url){
-    return "https://api.qrserver.com/v1/create-qr-code/?size=600x600&data="+
-      encodeURIComponent("https://open.spotify.com");
-  }
+  const card=state.cards[state.selectedCard];
 
-  return "https://api.qrserver.com/v1/create-qr-code/?size=600x600&margin=0&data="+
-    encodeURIComponent(url);
+  const sticker={
+    id:Date.now()+Math.random(),
+    type:"emoji",
+    symbol,
+    x:50,
+    y:50,
+    scale:1,
+    rotate:0
+  };
+
+  card.design.stickers.push(sticker);
+
+  state.selectedSticker=sticker.id;
+
+  renderStickers();
 }
 
-function updateQrPreview(){
-
-  if(!state.cards.length)return;
-
-  const card=getCard(state.selected);
-
-  const img=document.getElementById("qrImage");
-
-  img.src=makeQrUrl(
-    card.qrUrl || spotifySearchUrl(card)
-  );
-
-  document.getElementById("spotifyUrl").value=
-    card.qrUrl || "";
-
-  document.getElementById("qrBg").value=
-    card.qrBg || "#ffffff";
-
-  document.getElementById("qrStyle").value=
-    card.qrStyle || "plain";
-
-  applyQrStyle();
-}
-
-function applyQrDesign(){
-
-  const color=
-    document.getElementById("qrBg").value;
-
-  state.qr.bg=color;
-
-  const card=getCard(state.selected);
-
-  if(state.qrScope==="all"){
-
-    state.cards.forEach(c=>{
-      c.qrBg=color;
-    });
-
-  }else{
-
-    card.qrBg=color;
-  }
-
-  document.getElementById("qrPreview")
-    .style.setProperty("--qr-bg",color);
-}
-
-function applyQrStyle(){
-
-  const style=
-    document.getElementById("qrStyle").value;
-
-  state.qr.style=style;
-
-  const background={
-    plain:"#ffffff",
-    dark:"#111111",
-    gradient:"linear-gradient(135deg,#ff74d4,#7dfcff,#ffffff)",
-    pink:"linear-gradient(135deg,#ff007f,#260018)",
-    cyan:"linear-gradient(135deg,#00ffff,#001c20)"
-  }[style];
-
-  const card=getCard(state.selected);
-
-  if(state.qrScope==="all"){
-
-    state.cards.forEach(c=>{
-      c.qrStyle=style;
-    });
-
-  }else{
-
-    card.qrStyle=style;
-  }
-
-  document.getElementById("qrPreview")
-    .style.background=background;
-}
-
-
-/* =========================================================
-   INFO DESIGN
-   ========================================================= */
-
-function infoBackground(style){
-
-  return {
-    dark:"linear-gradient(135deg,#111,#292929)",
-    black:"#050505",
-    pink:"linear-gradient(135deg,#16000f,#ff1592)",
-    cyan:"linear-gradient(135deg,#001014,#00d9ff)",
-    rainbow:"linear-gradient(135deg,#ff65d5,#7cfaff,#8f7aff,#ff65d5)",
-    purple:"linear-gradient(135deg,#110020,#6b20ff)"
-  }[style] || "#151515";
-}
-
-function applyInfoDesign(){
-
-  const font=
-    document.getElementById("infoFont").value;
-
-  const text=
-    document.getElementById("infoText").value;
-
-  const style=
-    document.getElementById("infoStyle").value;
-
-  state.info.font=font;
-  state.info.text=text;
-  state.info.style=style;
-
-  if(state.infoScope==="all"){
-
-    state.cards.forEach(c=>{
-      c.infoFont=font;
-      c.infoText=text;
-      c.infoStyle=style;
-    });
-
-  }else{
-
-    const card=getCard(state.selected);
-
-    card.infoFont=font;
-    card.infoText=text;
-    card.infoStyle=style;
-  }
-
-  updateInfoPreview();
-}
-
-function updateInfoPreview(){
-
-  if(!state.cards.length)return;
-
-  const card=getCard(state.selected);
-
-  document.getElementById("previewTitle")
-    .textContent=card.title;
-
-  document.getElementById("previewYear")
-    .textContent=card.year;
-
-  document.getElementById("previewArtist")
-    .textContent=card.artist;
-
-  const preview=
-    document.getElementById("infoPreview");
-
-  preview.style.fontFamily=
-    `'${card.infoFont || "Inter"}', sans-serif`;
-
-  preview.style.color=
-    card.infoText || "#ffffff";
-
-  preview.style.background=
-    infoBackground(card.infoStyle || "dark");
-
-  document.getElementById("infoFont").value=
-    card.infoFont || "Inter";
-
-  document.getElementById("infoText").value=
-    card.infoText || "#ffffff";
-
-  document.getElementById("infoStyle").value=
-    card.infoStyle || "dark";
-}
-
-
-/* =========================================================
-   CARD PICKERS
-   ========================================================= */
-
-function renderCardPickers(){
-
-  const qr=document.getElementById("qrCardPicker");
-  const info=document.getElementById("infoCardPicker");
-
-  qr.innerHTML="";
-  info.innerHTML="";
-
-  const amount=Math.min(state.cards.length,100);
-
-  for(let i=0;i<amount;i++){
-
-    const a=document.createElement("button");
-    a.className="cardPick"+
-      (i===state.selected?" active":"");
-    a.textContent=i+1;
-
-    a.onclick=()=>{
-      state.selected=i;
-      renderCardPickers();
-      updateQrPreview();
-      updateInfoPreview();
-    };
-
-    qr.appendChild(a);
-
-    const b=a.cloneNode(true);
-
-    b.onclick=()=>{
-      state.selected=i;
-      renderCardPickers();
-      updateInfoPreview();
-      updateQrPreview();
-    };
-
-    info.appendChild(b);
-  }
-}
-
-function setScope(scope,type){
-
-  if(type==="qr"){
-
-    state.qrScope=scope;
-
-    document.getElementById("qrAllBtn")
-      .classList.toggle("active",scope==="all");
-
-    document.getElementById("qrSingleBtn")
-      .classList.toggle("active",scope==="single");
-
-  }else{
-
-    state.infoScope=scope;
-
-    document.getElementById("infoAllBtn")
-      .classList.toggle("active",scope==="all");
-
-    document.getElementById("infoSingleBtn")
-      .classList.toggle("active",scope==="single");
-  }
-}
-
-
-/* =========================================================
-   IMAGE / STICKER
-   ========================================================= */
-
-function uploadSticker(event,type){
+function addCardImage(event){
 
   const file=event.target.files[0];
 
-  if(!file)return;
+  if(!file) return;
 
   const reader=new FileReader();
 
   reader.onload=()=>{
+    const card=state.cards[state.selectedCard];
 
-    const card=getCard(state.selected);
+    const sticker={
+      id:Date.now()+Math.random(),
+      type:"image",
+      src:reader.result,
+      x:50,
+      y:50,
+      scale:1,
+      rotate:0
+    };
 
-    if(type==="qr"){
-
-      if(state.qrScope==="all"){
-        state.cards.forEach(c=>{
-          c.qrSticker=reader.result;
-        });
-      }else{
-        card.qrSticker=reader.result;
-      }
-
-      showSticker(
-        "qrPreview",
-        reader.result
-      );
-
-    }else{
-
-      if(state.infoScope==="all"){
-        state.cards.forEach(c=>{
-          c.infoSticker=reader.result;
-        });
-      }else{
-        card.infoSticker=reader.result;
-      }
-
-      showSticker(
-        "infoPreview",
-        reader.result
-      );
-    }
+    card.design.stickers.push(sticker);
+    state.selectedSticker=sticker.id;
+    renderStickers();
   };
 
   reader.readAsDataURL(file);
 }
 
-function showSticker(targetId,src){
+function renderStickers(){
 
-  const target=document.getElementById(targetId);
+  const layer=document.getElementById("stickerLayer");
 
-  let sticker=
-    target.querySelector(".userSticker");
+  layer.innerHTML="";
 
-  if(!sticker){
+  const stickers=state.cards[state.selectedCard].design.stickers;
 
-    sticker=document.createElement("img");
+  stickers.forEach(s=>{
 
-    sticker.className="userSticker";
+    const el=document.createElement("div");
 
-    sticker.style.position="absolute";
-    sticker.style.width="90px";
-    sticker.style.height="90px";
-    sticker.style.objectFit="contain";
-    sticker.style.bottom="55px";
-    sticker.style.right="20px";
-    sticker.style.zIndex="5";
-    sticker.style.pointerEvents="none";
+    el.className="sticker"+(state.selectedSticker===s.id?" selected":"");
 
-    target.appendChild(sticker);
-  }
+    el.style.left=s.x+"%";
+    el.style.top=s.y+"%";
+    el.style.transform=
+      `translate(-50%,-50%) scale(${s.scale}) rotate(${s.rotate}deg)`;
 
-  sticker.src=src;
-}
+    if(s.type==="image"){
 
+      el.style.width="90px";
+      el.style.height="90px";
+      el.style.backgroundImage=`url("${s.src}")`;
+      el.style.backgroundSize="contain";
+      el.style.backgroundPosition="center";
+      el.style.backgroundRepeat="no-repeat";
 
-/* =========================================================
-   OVERVIEW
-   ========================================================= */
+    }else{
 
-function renderOverview(){
+      el.textContent=s.symbol;
+    }
 
-  const grid=
-    document.getElementById("overviewGrid");
+    const remove=document.createElement("button");
+    remove.className="stickerDelete";
+    remove.textContent="×";
 
-  grid.innerHTML="";
+    remove.onclick=(e)=>{
+      e.stopPropagation();
+      state.cards[state.selectedCard].design.stickers=
+        stickers.filter(x=>x.id!==s.id);
 
-  state.cards.forEach((card,index)=>{
-
-    const item=document.createElement("div");
-
-    item.className="overviewCard";
-
-    item.style.background=
-      infoBackground(card.infoStyle);
-
-    item.style.color=
-      card.infoText;
-
-    item.style.fontFamily=
-      `'${card.infoFont}', sans-serif`;
-
-    item.innerHTML=`
-      <div style="font-size:9px;opacity:.7">
-        ${escapeHtml(card.title)}
-      </div>
-
-      <strong>${escapeHtml(card.year)}</strong>
-
-      <span>${escapeHtml(card.artist)}</span>
-    `;
-
-    item.onclick=()=>{
-      state.selected=index;
-      go("infoDesign");
+      state.selectedSticker=null;
+      renderStickers();
     };
 
-    grid.appendChild(item);
+    el.appendChild(remove);
+
+    el.addEventListener("pointerdown",e=>{
+      e.stopPropagation();
+
+      state.selectedSticker=s.id;
+
+      const rect=layer.getBoundingClientRect();
+
+      const move=ev=>{
+
+        const x=((ev.clientX-rect.left)/rect.width)*100;
+        const y=((ev.clientY-rect.top)/rect.height)*100;
+
+        s.x=Math.max(0,Math.min(100,x));
+        s.y=Math.max(0,Math.min(100,y));
+
+        renderStickers();
+      };
+
+      const up=()=>{
+        window.removeEventListener("pointermove",move);
+        window.removeEventListener("pointerup",up);
+      };
+
+      window.addEventListener("pointermove",move);
+      window.addEventListener("pointerup",up);
+
+      renderStickers();
+    });
+
+    layer.appendChild(el);
   });
 }
 
+function deleteSelectedSticker(){
 
-/* =========================================================
-   BOX
-   ========================================================= */
+  if(state.selectedSticker===null) return;
 
-function boxBackground(style){
+  const card=state.cards[state.selectedCard];
 
-  return {
-    dark:"linear-gradient(135deg,#181818,#030303)",
-    pink:"linear-gradient(135deg,#270014,#ff1493)",
-    cyan:"linear-gradient(135deg,#001418,#00d9ff)",
-    purple:"linear-gradient(135deg,#10001c,#7027ff)",
-    rainbow:"linear-gradient(135deg,#ff5fd2,#5ffcff,#9275ff,#ff5fd2)",
-    white:"linear-gradient(135deg,#ffffff,#cfcfcf)"
-  }[style] || "#111";
+  card.design.stickers=
+    card.design.stickers.filter(s=>s.id!==state.selectedSticker);
+
+  state.selectedSticker=null;
+
+  renderStickers();
+}
+
+function saveCards(){
+
+  renderOverview();
+
+  go("overview");
+}
+
+function renderOverview(){
+
+  const grid=document.getElementById("overviewGrid");
+
+  grid.innerHTML=state.cards.map((card,i)=>{
+
+    const d=card.design;
+
+    return `
+      <div class="previewCard"
+           style="
+             background:${getBackground(d)};
+             color:${d.textColor};
+             font-family:${d.font};
+           "
+           onclick="state.selectedCard=${i};openCardDesigner()">
+
+        <div class="title">${escapeHtml(card.title)}</div>
+
+        <div class="year"
+             style="font-size:${Math.min(48,d.yearSize)}px">
+          ${escapeHtml(card.year)}
+        </div>
+
+        <div class="artist">${escapeHtml(card.artist)}</div>
+      </div>
+    `;
+
+  }).join("");
+}
+
+/* BOX */
+
+function openBoxDesigner(){
+
+  if(!state.cards.length){
+    alert("Erstelle zuerst deine Karten.");
+    return;
+  }
+
+  go("box");
+
+  updateBox();
+
+  setTimeout(()=>{
+    resetBoxRotation();
+  },50);
 }
 
 function updateBox(){
 
-  state.box.subtitle=
-    document.getElementById("boxSubtitle").value;
+  state.box.title=document.getElementById("boxTitle").value;
+  state.box.subtitle=document.getElementById("boxSubtitle").value;
+  state.box.color1=document.getElementById("boxColor1").value;
+  state.box.color2=document.getElementById("boxColor2").value;
+  state.box.color3=document.getElementById("boxColor3").value;
+  state.box.textColor=document.getElementById("boxTextColor").value;
+  state.box.gradient=document.getElementById("boxGradient").value;
+  state.box.font=document.getElementById("boxFont").value;
+  state.box.logoSize=document.getElementById("boxLogoSize").value;
 
-  state.box.extra=
-    document.getElementById("boxExtra").value;
+  let background;
 
-  state.box.font=
-    document.getElementById("boxFont").value;
-
-  state.box.text=
-    document.getElementById("boxText").value;
-
-  state.box.style=
-    document.getElementById("boxStyle").value;
-
-  const front=
-    document.getElementById("boxFront");
-
-  front.style.background=
-    boxBackground(state.box.style);
-
-  front.style.color=
-    state.box.text;
-
-  front.style.fontFamily=
-    `'${state.box.font}',sans-serif`;
-
-  document.getElementById("boxBrand")
-    .style.color=state.box.text;
-
-  document.getElementById("boxSub")
-    .textContent=state.box.subtitle;
-
-  document.getElementById("boxExtraPreview")
-    .textContent=state.box.extra;
-
-  if(state.box.image){
-
-    let image=
-      front.querySelector(".boxUserImage");
-
-    if(!image){
-
-      image=document.createElement("img");
-
-      image.className="boxUserImage";
-
-      image.style.position="absolute";
-      image.style.width="100px";
-      image.style.height="100px";
-      image.style.objectFit="contain";
-      image.style.bottom="20px";
-      image.style.right="20px";
-      image.style.zIndex="3";
-
-      front.appendChild(image);
-    }
-
-    image.src=state.box.image;
+  if(state.box.gradient==="radial"){
+    background=
+      `radial-gradient(circle,${state.box.color1},${state.box.color2},${state.box.color3})`;
+  }else if(state.box.gradient==="diagonal"){
+    background=
+      `linear-gradient(135deg,${state.box.color1},${state.box.color2},${state.box.color3})`;
+  }else{
+    background=
+      `linear-gradient(135deg,${state.box.color1},${state.box.color2},${state.box.color3})`;
   }
+
+  document.querySelector(".boxLid").style.background=background;
+
+  document.getElementById("boxLogoText").textContent=state.box.title;
+  document.getElementById("boxSubtitleText").textContent=state.box.subtitle;
+
+  document.getElementById("boxLogoText").style.color=state.box.textColor;
+  document.getElementById("boxSubtitleText").style.color=state.box.textColor;
+
+  document.getElementById("boxLogoText").style.fontFamily=state.box.font;
+  document.getElementById("boxSubtitleText").style.fontFamily=state.box.font;
+
+  document.getElementById("boxLogoText").style.fontSize=
+    state.box.logoSize+"px";
+
+  renderBoxStickers();
 }
 
-function uploadBoxImage(event){
+let boxRotationX=-18;
+let boxRotationY=-28;
+let boxScale=1;
+
+function resetBoxRotation(){
+
+  boxRotationX=-18;
+  boxRotationY=-28;
+  boxScale=1;
+
+  updateBoxTransform();
+}
+
+function updateBoxTransform(){
+
+  document.getElementById("boxScene").style.transform=
+    `rotateX(${boxRotationX}deg)
+     rotateY(${boxRotationY}deg)
+     scale(${boxScale})`;
+}
+
+function zoomBox(amount){
+
+  boxScale=Math.max(.55,Math.min(1.6,boxScale+amount));
+
+  updateBoxTransform();
+}
+
+let draggingBox=false;
+let lastX=0;
+let lastY=0;
+
+const boxStage=document.getElementById("boxStage");
+
+boxStage.addEventListener("pointerdown",e=>{
+
+  draggingBox=true;
+  lastX=e.clientX;
+  lastY=e.clientY;
+
+  document.getElementById("boxScene").classList.add("grabbing");
+
+  boxStage.setPointerCapture(e.pointerId);
+});
+
+boxStage.addEventListener("pointermove",e=>{
+
+  if(!draggingBox) return;
+
+  const dx=e.clientX-lastX;
+  const dy=e.clientY-lastY;
+
+  lastX=e.clientX;
+  lastY=e.clientY;
+
+  boxRotationY+=dx*.55;
+  boxRotationX-=dy*.45;
+
+  boxRotationX=Math.max(-75,Math.min(75,boxRotationX));
+
+  updateBoxTransform();
+});
+
+boxStage.addEventListener("pointerup",()=>{
+  draggingBox=false;
+  document.getElementById("boxScene").classList.remove("grabbing");
+});
+
+boxStage.addEventListener("pointercancel",()=>{
+  draggingBox=false;
+  document.getElementById("boxScene").classList.remove("grabbing");
+});
+
+function addBoxSticker(symbol){
+
+  const sticker={
+    id:Date.now()+Math.random(),
+    symbol,
+    x:50,
+    y:50,
+    scale:1,
+    rotate:0
+  };
+
+  state.box.stickers.push(sticker);
+
+  state.selectedBoxSticker=sticker.id;
+
+  renderBoxStickers();
+}
+
+function addBoxImage(event){
 
   const file=event.target.files[0];
 
-  if(!file)return;
+  if(!file) return;
 
   const reader=new FileReader();
 
   reader.onload=()=>{
 
-    state.box.image=reader.result;
+    const sticker={
+      id:Date.now()+Math.random(),
+      image:reader.result,
+      x:50,
+      y:50,
+      scale:1,
+      rotate:0
+    };
 
-    updateBox();
+    state.box.stickers.push(sticker);
+
+    state.selectedBoxSticker=sticker.id;
+
+    renderBoxStickers();
   };
 
   reader.readAsDataURL(file);
 }
 
+function renderBoxStickers(){
 
-/* =========================================================
-   3D BOX — MOUSE + TOUCH
-   ========================================================= */
+  const layer=document.getElementById("boxStickerLayer");
 
-const box3d=
-  document.getElementById("box3d");
+  layer.innerHTML="";
 
-let dragging=false;
-let startX=0;
-let startY=0;
-let rotX=-12;
-let rotY=-28;
+  state.box.stickers.forEach(s=>{
 
-function updateBoxRotation(){
+    const el=document.createElement("div");
 
-  box3d.style.transform=
-    `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+    el.className=
+      "boxSticker"+
+      (state.selectedBoxSticker===s.id?" selected":"");
+
+    el.style.left=s.x+"%";
+    el.style.top=s.y+"%";
+
+    el.style.transform=
+      `translate(-50%,-50%)
+       scale(${s.scale})
+       rotate(${s.rotate}deg)`;
+
+    if(s.image){
+
+      el.style.width="100px";
+      el.style.height="100px";
+      el.style.backgroundImage=`url("${s.image}")`;
+      el.style.backgroundSize="contain";
+      el.style.backgroundPosition="center";
+      el.style.backgroundRepeat="no-repeat";
+
+    }else{
+
+      el.textContent=s.symbol;
+    }
+
+    const remove=document.createElement("button");
+
+    remove.className="remove";
+    remove.textContent="×";
+
+    remove.onclick=e=>{
+      e.stopPropagation();
+
+      state.box.stickers=
+        state.box.stickers.filter(x=>x.id!==s.id);
+
+      state.selectedBoxSticker=null;
+
+      renderBoxStickers();
+    };
+
+    el.appendChild(remove);
+
+    el.addEventListener("pointerdown",e=>{
+
+      e.stopPropagation();
+
+      state.selectedBoxSticker=s.id;
+
+      const rect=layer.getBoundingClientRect();
+
+      const move=ev=>{
+
+        const x=((ev.clientX-rect.left)/rect.width)*100;
+        const y=((ev.clientY-rect.top)/rect.height)*100;
+
+        s.x=Math.max(0,Math.min(100,x));
+        s.y=Math.max(0,Math.min(100,y));
+
+        renderBoxStickers();
+      };
+
+      const up=()=>{
+        window.removeEventListener("pointermove",move);
+        window.removeEventListener("pointerup",up);
+      };
+
+      window.addEventListener("pointermove",move);
+      window.addEventListener("pointerup",up);
+
+      renderBoxStickers();
+    });
+
+    layer.appendChild(el);
+  });
 }
 
-box3d.addEventListener("pointerdown",e=>{
+function removeSelectedBoxSticker(){
 
-  dragging=true;
+  if(state.selectedBoxSticker===null) return;
 
-  startX=e.clientX;
-  startY=e.clientY;
+  state.box.stickers=
+    state.box.stickers.filter(
+      s=>s.id!==state.selectedBoxSticker
+    );
 
-  box3d.classList.add("dragging");
+  state.selectedBoxSticker=null;
 
-  box3d.setPointerCapture(e.pointerId);
-});
-
-box3d.addEventListener("pointermove",e=>{
-
-  if(!dragging)return;
-
-  const dx=e.clientX-startX;
-  const dy=e.clientY-startY;
-
-  rotY+=dx*.45;
-  rotX-=dy*.3;
-
-  rotX=Math.max(-65,Math.min(65,rotX));
-
-  startX=e.clientX;
-  startY=e.clientY;
-
-  updateBoxRotation();
-});
-
-box3d.addEventListener("pointerup",()=>{
-  dragging=false;
-  box3d.classList.remove("dragging");
-});
-
-box3d.addEventListener("pointercancel",()=>{
-  dragging=false;
-  box3d.classList.remove("dragging");
-});
-
-
-/* =========================================================
-   SAVE
-   ========================================================= */
-
-function saveCards(){
-
-  localStorage.setItem(
-    "MY_CARDS_PROJECT",
-    JSON.stringify(state)
-  );
-
-  toast("Deine Karten wurden gespeichert.");
-
-  setTimeout(()=>{
-    go("box");
-  },700);
+  renderBoxStickers();
 }
 
+function saveBox(){
 
-/* =========================================================
-   PRINT / PDF
-   ========================================================= */
+  alert("Deine MY CARDS Verpackung wurde gespeichert.");
+
+  renderOverview();
+
+  go("overview");
+}
+
+/* PRINT */
 
 function printCards(){
 
-  const area=
-    document.getElementById("printArea");
+  const pages=document.getElementById("printPages");
 
-  area.innerHTML="";
+  pages.innerHTML=state.cards.map(card=>{
 
-  area.style.display="grid";
+    const d=card.design;
 
-  state.cards.forEach(card=>{
+    return `
+      <div class="printPage">
 
-    const front=document.createElement("div");
+        <div class="printCard"
+             style="
+               background:${getBackground(d)};
+               color:${d.textColor};
+               font-family:${d.font};
+             ">
 
-    front.className="printCard";
+          <div class="ptitle">${escapeHtml(card.title)}</div>
 
-    front.style.background=
-      infoBackground(card.infoStyle);
+          <div class="pyear">${escapeHtml(card.year)}</div>
 
-    front.style.color=
-      card.infoText;
+          <div class="partist">${escapeHtml(card.artist)}</div>
 
-    front.style.fontFamily=
-      `'${card.infoFont}',sans-serif`;
+        </div>
 
-    front.innerHTML=`
-      <div class="printTitle">
-        ${escapeHtml(card.title)}
-      </div>
-
-      <div class="printYear">
-        ${escapeHtml(card.year)}
-      </div>
-
-      <div class="printArtist">
-        ${escapeHtml(card.artist)}
       </div>
     `;
 
-    area.appendChild(front);
-  });
+  }).join("");
 
   window.print();
-
-  setTimeout(()=>{
-    area.style.display="none";
-  },1000);
 }
 
+/* INITIALIZATION */
 
-/* =========================================================
-   HELPERS
-   ========================================================= */
-
-function escapeHtml(value){
-
-  return String(value || "")
-    .replace(/&/g,"&amp;")
-    .replace(/</g,"&lt;")
-    .replace(/>/g,"&gt;")
-    .replace(/"/g,"&quot;")
-    .replace(/'/g,"&#039;");
-}
-
-function toast(message){
-
-  const el=document.getElementById("toast");
-
-  el.textContent=message;
-
-  el.classList.add("show");
-
-  clearTimeout(window.toastTimer);
-
-  window.toastTimer=setTimeout(()=>{
-    el.classList.remove("show");
-  },2300);
-}
-
-
-/* =========================================================
-   LOAD SAVED PROJECT
-   ========================================================= */
-
-function loadSaved(){
-
-  try{
-
-    const saved=
-      localStorage.getItem("MY_CARDS_PROJECT");
-
-    if(!saved)return;
-
-    const data=JSON.parse(saved);
-
-    if(!data)return;
-
-    Object.assign(state,data);
-
-  }catch(e){
-    console.log("Kein gespeichertes Projekt.");
-  }
-}
-
-loadSaved();
-
-
-/* =========================================================
-   INITIAL
-   ========================================================= */
-
-renderSongs();
+buildStickerPickers();
 
 </script>
 
