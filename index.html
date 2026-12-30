@@ -1,32 +1,44 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>My Music Cards</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+<title>My Music Cards</title>
 
-    body {
-      min-height: 100vh;
-      font-family: Arial, Helvetica, sans-serif;
-      background: #070707;
-      color: white;
-      overflow-x: hidden;
-    }
- 
-    body::before {
-      content: "";
-      position: fixed;
-      width: 600px;
-      height: 600px;
-      background: linear-gradient(
+<style>
+
+/* =========================
+   BASIC
+========================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #070707;
+    color: white;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 650px;
+    height: 650px;
+
+    background: linear-gradient(
         45deg,
         #ff0055,
         #ff7a00,
@@ -35,31 +47,46 @@
         #00c8ff,
         #7a00ff,
         #ff00c8
-      );
-      filter: blur(140px);
-      opacity: 0.18;
-      top: -250px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: -1;
-    }
+    );
 
-    nav {
-      width: 100%;
-      padding: 25px 7%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+    filter: blur(150px);
+    opacity: 0.16;
 
-    .logo {
-      font-size: 24px;
-      font-weight: 900;
-      letter-spacing: 2px;
-    }
+    top: -300px;
+    left: 50%;
 
-    .logo span {
-      background: linear-gradient(
+    transform: translateX(-50%);
+
+    z-index: -1;
+}
+
+
+/* =========================
+   NAVIGATION
+========================= */
+
+nav {
+    width: 100%;
+
+    padding: 25px 7%;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+}
+
+.logo {
+    font-size: 24px;
+
+    font-weight: 900;
+
+    letter-spacing: 2px;
+}
+
+.logo span {
+    background: linear-gradient(
         90deg,
         #ff0080,
         #ff8a00,
@@ -67,51 +94,93 @@
         #00ff88,
         #00c8ff,
         #8a2be2
-      );
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
+    );
 
-    .nav-button {
-      border: 1px solid #333;
-      background: #111;
-      color: white;
-      padding: 10px 18px;
-      border-radius: 30px;
-      cursor: pointer;
-    }
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 
-    main {
-      min-height: 85vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 40px 20px;
-    }
+    background-clip: text;
+}
 
-    .tag {
-      display: inline-block;
-      padding: 8px 16px;
-      border: 1px solid #333;
-      border-radius: 30px;
-      color: #aaa;
-      font-size: 13px;
-      margin-bottom: 25px;
-      background: rgba(255,255,255,0.03);
-    }
+.nav-button {
+    border: 1px solid #333;
 
-    h1 {
-      font-size: clamp(55px, 10vw, 110px);
-      line-height: 0.9;
-      font-weight: 900;
-      letter-spacing: -5px;
-      max-width: 1000px;
-    }
+    background: #111;
 
-    h1 span {
-      background: linear-gradient(
+    color: white;
+
+    padding: 10px 18px;
+
+    border-radius: 30px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.nav-button:hover {
+    background: #222;
+
+    transform: translateY(-2px);
+}
+
+
+/* =========================
+   HOME
+========================= */
+
+#home-page {
+    display: block;
+}
+
+main {
+    min-height: 85vh;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+
+    padding: 40px 20px;
+}
+
+.tag {
+    display: inline-block;
+
+    padding: 8px 16px;
+
+    border: 1px solid #333;
+
+    border-radius: 30px;
+
+    color: #aaa;
+
+    font-size: 13px;
+
+    margin-bottom: 25px;
+
+    background: rgba(255,255,255,0.03);
+}
+
+h1 {
+    font-size: clamp(55px, 10vw, 110px);
+
+    line-height: 0.9;
+
+    font-weight: 900;
+
+    letter-spacing: -5px;
+
+    max-width: 1000px;
+}
+
+h1 span {
+    background: linear-gradient(
         90deg,
         #ff006e,
         #ff8a00,
@@ -119,329 +188,1084 @@
         #00ff88,
         #00c8ff,
         #8a2be2
-      );
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
+    );
 
-    .subtitle {
-      max-width: 650px;
-      margin-top: 30px;
-      color: #aaa;
-      font-size: 19px;
-      line-height: 1.6;
-    }
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 
-    .create-button {
-      margin-top: 40px;
-      padding: 18px 34px;
-      border: none;
-      border-radius: 14px;
-      color: white;
-      font-size: 17px;
-      font-weight: bold;
-      cursor: pointer;
-      background: linear-gradient(
+    background-clip: text;
+}
+
+.subtitle {
+    max-width: 650px;
+
+    margin-top: 30px;
+
+    color: #aaa;
+
+    font-size: 19px;
+
+    line-height: 1.6;
+}
+
+
+/* =========================
+   CREATE BUTTON
+========================= */
+
+.create-button {
+    margin-top: 40px;
+
+    padding: 18px 34px;
+
+    border: none;
+
+    border-radius: 14px;
+
+    color: white;
+
+    font-size: 17px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    background: linear-gradient(
         90deg,
         #ff006e,
         #ff8a00,
         #00ff88,
         #00c8ff,
         #8a2be2
-      );
-      background-size: 300% 100%;
-      transition: 0.3s;
-      box-shadow: 0 0 35px rgba(180, 0, 255, 0.25);
-    }
-
-    .create-button:hover {
-      transform: translateY(-3px) scale(1.03);
-      background-position: 100% 0;
-      box-shadow: 0 0 50px rgba(180, 0, 255, 0.45);
-    }
-
-    .cards {
-      display: flex;
-      gap: 20px;
-      margin-top: 80px;
-      flex-wrap: wrap;
-      justify-content: center;
-      perspective: 1000px;
-    }
-
-    .card {
-      width: 180px;
-      height: 260px;
-      border-radius: 18px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      text-align: left;
-      background: #111;
-      border: 1px solid #292929;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
-      transition: 0.3s;
-    }
-
-    .card:hover {
-      transform: translateY(-12px) rotate(2deg);
-    }
-
-    .card:nth-child(1) {
-      transform: rotate(-8deg);
-    }
-
-    .card:nth-child(2) {
-      transform: rotate(-2deg);
-    }
-
-    .card:nth-child(3) {
-      transform: rotate(5deg);
-    }
-
-    .card-label {
-      color: #777;
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-    }
-
-    .card-title {
-      font-size: 20px;
-      font-weight: bold;
-    }
-
-    .card-year {
-      color: #aaa;
-      font-size: 14px;
-    }
-
-    footer {
-      text-align: center;
-      padding: 30px;
-      color: #555;
-      font-size: 12px;
-    }
-
-    @media (max-width: 600px) {
-      h1 {
-        letter-spacing: -3px;
-      }
-
-      .cards {
-        margin-top: 60px;
-      }
-
-
-/* CREATE CARD PAGE */
-
-#card-creator {
-    min-height: 100vh;
-    display: none;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 60px 20px;
-    box-sizing: border-box;
-}
-
-#card-creator h2 {
-    font-size: 55px;
-    font-weight: 900;
-    margin-bottom: 50px;
-
-    background: linear-gradient(
-        90deg,
-        red,
-        orange,
-        yellow,
-        lime,
-        cyan,
-        blue,
-        violet
     );
 
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    background-size: 300% 100%;
+
+    transition: 0.3s;
+
+    box-shadow:
+        0 0 35px rgba(180, 0, 255, 0.25);
 }
 
-#card-creator label {
-    display: block;
-    text-align: center;
-    width: 400px;
-    margin-bottom: 8px;
+.create-button:hover {
+    transform: translateY(-3px) scale(1.03);
+
+    background-position: 100% 0;
+
+    box-shadow:
+        0 0 50px rgba(180, 0, 255, 0.45);
+}
+
+
+/* =========================
+   EXAMPLE MUSIC CARDS
+========================= */
+
+.cards {
+    display: flex;
+
+    gap: 20px;
+
+    margin-top: 80px;
+
+    flex-wrap: wrap;
+
+    justify-content: center;
+}
+
+.card {
+    width: 180px;
+
+    height: 260px;
+
+    border-radius: 18px;
+
+    padding: 20px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: space-between;
+
+    text-align: left;
+
+    background: #111;
+
+    border: 1px solid #292929;
+
+    box-shadow:
+        0 20px 50px rgba(0,0,0,0.5);
+
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-10px) rotate(2deg);
+}
+
+.card-label {
+    color: #777;
+
+    font-size: 11px;
+
+    text-transform: uppercase;
+
+    letter-spacing: 2px;
+}
+
+.card-title {
+    font-size: 20px;
+
     font-weight: bold;
 }
 
-#card-creator input {
-    width: 400px;
-    padding: 16px;
+.card-artist {
+    color: #ddd;
+
+    font-size: 14px;
+}
+
+.card-year {
+    color: #aaa;
+
+    font-size: 14px;
+}
+
+
+/* =========================
+   CREATE PAGE
+========================= */
+
+#card-creator {
+    display: none;
+
+    min-height: 100vh;
+
+    width: 100%;
+
+    padding: 60px 20px 100px;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    text-align: center;
+}
+
+.creator-title {
+    font-size: clamp(45px, 8vw, 80px);
+
+    font-weight: 900;
+
+    letter-spacing: -3px;
+
+    margin-bottom: 55px;
+
+    background: linear-gradient(
+        90deg,
+        #ff006e,
+        #ff8a00,
+        #ffee00,
+        #00ff88,
+        #00c8ff,
+        #8a2be2
+    );
+
+    -webkit-background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+
+    background-clip: text;
+}
+
+
+/* =========================
+   INPUT AREA
+========================= */
+
+#input-cards {
+    width: 100%;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 30px;
+}
+
+.input-card {
+    width: min(460px, 92vw);
+
+    padding: 30px;
+
+    border-radius: 24px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,0.10),
+            rgba(255,255,255,0.025)
+        );
+
+    border: 1px solid rgba(255,255,255,0.15);
+
+    box-shadow:
+        0 25px 70px rgba(0,0,0,0.5);
+
+    text-align: left;
+}
+
+.input-card-number {
+    color: #777;
+
+    font-size: 11px;
+
+    text-transform: uppercase;
+
+    letter-spacing: 2px;
+
     margin-bottom: 25px;
+}
+
+.input-card label {
+    display: block;
+
+    color: #ddd;
+
+    font-size: 13px;
+
+    font-weight: bold;
+
+    margin-bottom: 8px;
+}
+
+.input-card input {
+    width: 100%;
+
+    padding: 16px;
+
+    margin-bottom: 22px;
+
     border-radius: 12px;
-    border: 1px solid rgba(255,255,255,0.3);
-    background: rgba(255,255,255,0.08);
+
+    border: 1px solid rgba(255,255,255,0.2);
+
+    background: rgba(255,255,255,0.06);
+
     color: white;
+
     font-size: 16px;
-    box-sizing: border-box;
+
+    outline: none;
+}
+
+.input-card input:focus {
+    border-color: #00c8ff;
+
+    box-shadow:
+        0 0 20px rgba(0,200,255,0.15);
+}
+
+.input-card input::placeholder {
+    color: #777;
+}
+
+
+/* =========================
+   CREATOR BUTTONS
+========================= */
+
+.creator-buttons {
+    display: flex;
+
+    gap: 15px;
+
+    flex-wrap: wrap;
+
+    justify-content: center;
+
+    margin-top: 20px;
+}
+
+.creator-buttons button {
+    padding: 15px 25px;
+
+    border-radius: 13px;
+
+    font-size: 15px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.add-button {
+    background: #111;
+
+    color: white;
+
+    border: 1px solid #444;
+}
+
+.add-button:hover {
+    background: #222;
+
+    transform: translateY(-2px);
+}
+
+.save-button {
+    border: none;
+
+    color: white;
+
+    background: linear-gradient(
+        90deg,
+        #00c8ff,
+        #8a2be2,
+        #ff006e
+    );
+}
+
+.save-button:hover {
+    transform: translateY(-2px) scale(1.03);
+}
+
+.edit-button {
+    display: none;
+
+    background: #111;
+
+    color: white;
+
+    border: 1px solid #444;
+}
+
+
+/* =========================
+   SAVED CARDS
+========================= */
+
+#saved-section {
+    display: none;
+
+    width: 100%;
+
+    margin-top: 70px;
+
+    flex-direction: column;
+
+    align-items: center;
+}
+
+#saved-section h3 {
+    font-size: 30px;
+
+    margin-bottom: 35px;
+}
+
+#saved-card-list {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    justify-content: center;
+
+    gap: 25px;
+}
+
+.saved-card {
+    width: 210px;
+
+    height: 290px;
+
+    padding: 25px;
+
+    border-radius: 22px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #191919,
+            #0d0d0d
+        );
+
+    border: 1px solid #333;
+
+    box-shadow:
+        0 20px 60px rgba(0,0,0,0.5);
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: space-between;
+
+    text-align: left;
+}
+
+.saved-card .card-title {
+    font-size: 23px;
+}
+
+
+/* =========================
+   BACK BUTTON
+========================= */
+
+.back-button {
+    margin-top: 45px;
+
+    background: transparent;
+
+    border: none;
+
+    color: #777;
+
+    cursor: pointer;
+
+    font-size: 14px;
+}
+
+.back-button:hover {
+    color: white;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+    nav {
+        padding: 20px;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+
+    h1 {
+        letter-spacing: -3px;
+    }
+
+    .subtitle {
+        font-size: 16px;
+    }
+
+    .cards {
+        margin-top: 60px;
+    }
+
+    .creator-buttons {
+        width: min(460px, 92vw);
+
+        flex-direction: column;
+    }
+
+    .creator-buttons button {
+        width: 100%;
+    }
+
 }
 
 </style>
-    }
-  </style>
+
 </head>
+
 
 <body>
 
-  <nav>
+
+<!-- =========================
+     NAVIGATION
+========================= -->
+
+<nav>
+
     <div class="logo">
-      <span>MY MUSIC CARDS</span>
+        <span>MY MUSIC CARDS</span>
     </div>
 
-    <button class="nav-button">
-      My Cards
+    <button
+        class="nav-button"
+        onclick="goHome()"
+    >
+        My Cards
     </button>
-  </nav>
 
-  <main>
+</nav>
 
-    <div class="tag">
-      🎵 CREATE YOUR OWN MUSIC GAME
-    </div>
 
-    <h1>
-      Your Music.<br>
-      <span>Your Cards.</span>
-    </h1>
 
-    <p class="subtitle">
-      Create your own music card game with your favorite songs,
-      artists and memories.
-    </p>
+<!-- =========================
+     HOME PAGE
+========================= -->
 
-    <button class="create-button" onclick="document.getElementById('card-creator').scrollIntoView({behavior: 'smooth'});">
-    🎧 CREATE YOUR CARDS
-</button>
+<div id="home-page">
 
-    <div class="cards">
+    <main>
 
-      <div class="card">
-    <div class="card-label">Music Card</div>
+        <div class="tag">
+            🎵 CREATE YOUR OWN MUSIC GAME
+        </div>
 
-    <div class="card-title">
-        Innerbloom
-    </div>
 
-    <div class="card-artist">
-        RÜFÜS DU SOL
-    </div>
+        <h1>
+            Your Music.<br>
+            <span>Your Cards.</span>
+        </h1>
 
-    <div class="card-year">
-        2015
-    </div>
+
+        <p class="subtitle">
+            Create your own music card game with your favorite songs,
+            artists and memories.
+        </p>
+
+
+        <button
+            class="create-button"
+            onclick="startCreating()"
+        >
+            🎧 CREATE YOUR CARDS
+        </button>
+
+
+        <div class="cards">
+
+
+            <!-- CARD 1 -->
+
+            <div class="card">
+
+                <div class="card-label">
+                    Music Card
+                </div>
+
+                <div class="card-title">
+                    Innerbloom
+                </div>
+
+                <div class="card-artist">
+                    RÜFÜS DU SOL
+                </div>
+
+                <div class="card-year">
+                    2015
+                </div>
+
+            </div>
+
+
+            <!-- CARD 2 -->
+
+            <div class="card">
+
+                <div class="card-label">
+                    Music Card
+                </div>
+
+                <div class="card-title">
+                    Enjoy the Silence
+                </div>
+
+                <div class="card-artist">
+                    Depeche Mode
+                </div>
+
+                <div class="card-year">
+                    1990
+                </div>
+
+            </div>
+
+
+            <!-- CARD 3 -->
+
+            <div class="card">
+
+                <div class="card-label">
+                    Music Card
+                </div>
+
+                <div class="card-title">
+                    Your Song
+                </div>
+
+                <div class="card-artist">
+                    ???
+                </div>
+
+                <div class="card-year">
+                    ???
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </main>
+
 </div>
-     <div class="card">
-    <div class="card-label">Music Card</div>
 
-    <div class="card-title">
-        Enjoy the silence
-    </div>
 
-    <div class="card-artist">
-        Depeche Mode
-    </div>
 
-    <div class="card-year">
-        1990
-    </div>
-</div>
+<!-- =========================
+     CREATE YOUR CARDS PAGE
+========================= -->
 
-      <div class="card">
-    <div class="card-label">Music Card</div>
-
-    <div class="card-title">
-        Your song
-    </div>
-
-    <div class="card-artist">
-        ???
-    </div>
-
-    <div class="card-year">
-        ???
-    </div>
-</div>
-
-  </main>
 <section id="card-creator">
-    <h2>Create Your Card</h2>
 
-    <label for="title">Title</label>
-    <input type="text" id="title" placeholder="Enter song title">
 
-    <label for="artist">Artist</label>
-    <input type="text" id="artist" placeholder="Enter artist">
+    <h2 class="creator-title">
+        Create Your Cards
+    </h2>
 
-    <label for="year">Release Year</label>
-    <input type="number" id="year" placeholder="Enter release year">
 
-    <button onclick="saveCard()">Save Card</button>
+    <!-- INPUT CARDS -->
 
-    <div id="created-cards"></div>
+    <div id="input-cards">
 
-    <button onclick="addNewCard()">Add New Card</button>
+
+        <!-- CARD 1 -->
+
+        <div class="input-card">
+
+            <div class="input-card-number">
+                Card 01
+            </div>
+
+
+            <label>
+                Title
+            </label>
+
+            <input
+                type="text"
+                class="title-input"
+                placeholder="Enter song title"
+            >
+
+
+            <label>
+                Artist
+            </label>
+
+            <input
+                type="text"
+                class="artist-input"
+                placeholder="Enter artist"
+            >
+
+
+            <label>
+                Release Year
+            </label>
+
+            <input
+                type="number"
+                class="year-input"
+                placeholder="Enter release year"
+            >
+
+        </div>
+
+
+    </div>
+
+
+    <!-- BUTTONS -->
+
+    <div class="creator-buttons">
+
+        <button
+            class="add-button"
+            onclick="addNewCard()"
+        >
+            ＋ Add a New Card
+        </button>
+
+
+        <button
+            class="save-button"
+            onclick="saveCards()"
+        >
+            ✓ Save Cards
+        </button>
+
+
+        <button
+            class="edit-button"
+            id="edit-button"
+            onclick="editCards()"
+        >
+            ✎ Edit Cards
+        </button>
+
+    </div>
+
+
+    <!-- SAVED CARDS -->
+
+    <div id="saved-section">
+
+        <h3>
+            Your Music Cards
+        </h3>
+
+        <div id="saved-card-list"></div>
+
+    </div>
+
+
+    <!-- BACK -->
+
+    <button
+        class="back-button"
+        onclick="goHome()"
+    >
+        ← Back to Home
+    </button>
+
+
 </section>
-  <footer>
-   
-  <script>
-    function saveCard() {
-    const title = document.getElementById("title").value;
-    const artist = document.getElementById("artist").value;
-    const year = document.getElementById("year").value;
 
-    if (!title || !artist || !year) {
-        alert("Please fill in all fields.");
-        return;
-    }
 
-    const card = document.createElement("div");
-    card.className = "card";
 
-    card.innerHTML = `
-        <div class="card-label">Music Card</div>
+<script>
 
-        <div class="card-title">
-            ${title}
-        </div>
+/* =========================
+   VARIABLES
+========================= */
 
-        <div class="card-artist">
-            ${artist}
-        </div>
+let cardNumber = 1;
 
-        <div class="card-year">
-            ${year}
-        </div>
-    `;
 
-    document.getElementById("created-cards").appendChild(card);
-
-    document.getElementById("title").value = "";
-    document.getElementById("artist").value = "";
-    document.getElementById("year").value = "";
-}
-
-function addNewCard() {
-    document.getElementById("title").focus();
-  }
+/* =========================
+   OPEN CREATE PAGE
+========================= */
 
 function startCreating() {
-    document.querySelector("main").style.display = "none";
+
+    document.getElementById("home-page").style.display = "none";
+
     document.getElementById("card-creator").style.display = "flex";
+
     window.scrollTo(0, 0);
+
 }
-  </script>
+
+
+/* =========================
+   GO BACK HOME
+========================= */
+
+function goHome() {
+
+    document.getElementById("card-creator").style.display = "none";
+
+    document.getElementById("home-page").style.display = "block";
+
+    window.scrollTo(0, 0);
+
+}
+
+
+/* =========================
+   ADD NEW CARD
+========================= */
+
+function addNewCard() {
+
+    cardNumber++;
+
+    const inputCards =
+        document.getElementById("input-cards");
+
+
+    const newCard =
+        document.createElement("div");
+
+
+    newCard.className = "input-card";
+
+
+    const number =
+        String(cardNumber).padStart(2, "0");
+
+
+    newCard.innerHTML = `
+
+        <div class="input-card-number">
+            Card ${number}
+        </div>
+
+
+        <label>
+            Title
+        </label>
+
+        <input
+            type="text"
+            class="title-input"
+            placeholder="Enter song title"
+        >
+
+
+        <label>
+            Artist
+        </label>
+
+        <input
+            type="text"
+            class="artist-input"
+            placeholder="Enter artist"
+        >
+
+
+        <label>
+            Release Year
+        </label>
+
+        <input
+            type="number"
+            class="year-input"
+            placeholder="Enter release year"
+        >
+
+    `;
+
+
+    inputCards.appendChild(newCard);
+
+
+    newCard
+        .querySelector(".title-input")
+        .focus();
+
+
+    newCard.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+}
+
+
+/* =========================
+   SAVE CARDS
+========================= */
+
+function saveCards() {
+
+    const inputCards =
+        document.querySelectorAll(".input-card");
+
+
+    const savedList =
+        document.getElementById("saved-card-list");
+
+
+    savedList.innerHTML = "";
+
+
+    let savedCount = 0;
+
+
+    inputCards.forEach(function(card) {
+
+        const title =
+            card.querySelector(".title-input")
+            .value
+            .trim();
+
+
+        const artist =
+            card.querySelector(".artist-input")
+            .value
+            .trim();
+
+
+        const year =
+            card.querySelector(".year-input")
+            .value
+            .trim();
+
+
+        /* Ignore completely empty cards */
+
+        if (!title && !artist && !year) {
+            return;
+        }
+
+
+        /* Require all fields */
+
+        if (!title || !artist || !year) {
+
+            alert(
+                "Please fill in Title, Artist and Release Year."
+            );
+
+            return;
+
+        }
+
+
+        savedCount++;
+
+
+        const savedCard =
+            document.createElement("div");
+
+
+        savedCard.className = "saved-card";
+
+
+        savedCard.innerHTML = `
+
+            <div class="card-label">
+                Music Card
+            </div>
+
+
+            <div class="card-title">
+                ${escapeHTML(title)}
+            </div>
+
+
+            <div class="card-artist">
+                ${escapeHTML(artist)}
+            </div>
+
+
+            <div class="card-year">
+                ${escapeHTML(year)}
+            </div>
+
+        `;
+
+
+        savedList.appendChild(savedCard);
+
+    });
+
+
+    if (savedCount === 0) {
+
+        alert(
+            "Please create at least one card."
+        );
+
+        return;
+
+    }
+
+
+    /* Hide editing area */
+
+    document.getElementById(
+        "input-cards"
+    ).style.display = "none";
+
+
+    /* Hide Add */
+
+    document.querySelector(
+        ".add-button"
+    ).style.display = "none";
+
+
+    /* Hide Save */
+
+    document.querySelector(
+        ".save-button"
+    ).style.display = "none";
+
+
+    /* Show Edit */
+
+    document.getElementById(
+        "edit-button"
+    ).style.display = "inline-block";
+
+
+    /* Show saved cards */
+
+    document.getElementById(
+        "saved-section"
+    ).style.display = "flex";
+
+
+    document.getElementById(
+        "saved-section"
+    ).scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+
+/* =========================
+   EDIT CARDS
+========================= */
+
+function editCards() {
+
+    document.getElementById(
+        "input-cards"
+    ).style.display = "flex";
+
+
+    document.querySelector(
+        ".add-button"
+    ).style.display = "inline-block";
+
+
+    document.querySelector(
+        ".save-button"
+    ).style.display = "inline-block";
+
+
+    document.getElementById(
+        "edit-button"
+    ).style.display = "none";
+
+
+    document.getElementById(
+        "saved-section"
+    ).style.display = "none";
+
+
+    window.scrollTo(0, 0);
+
+}
+
+
+/* =========================
+   SAFE TEXT
+========================= */
+
+function escapeHTML(text) {
+
+    const div =
+        document.createElement("div");
+
+    div.textContent = text;
+
+    return div.innerHTML;
+
+}
+
+</script>
+
 
 </body>
+
 </html>
