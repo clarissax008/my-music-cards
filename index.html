@@ -232,6 +232,63 @@
       .cards {
         margin-top: 60px;
       }
+
+
+/* CREATE CARD PAGE */
+
+#card-creator {
+    min-height: 100vh;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 20px;
+    box-sizing: border-box;
+}
+
+#card-creator h2 {
+    font-size: 55px;
+    font-weight: 900;
+    margin-bottom: 50px;
+
+    background: linear-gradient(
+        90deg,
+        red,
+        orange,
+        yellow,
+        lime,
+        cyan,
+        blue,
+        violet
+    );
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+#card-creator label {
+    display: block;
+    text-align: center;
+    width: 400px;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+#card-creator input {
+    width: 400px;
+    padding: 16px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.3);
+    background: rgba(255,255,255,0.08);
+    color: white;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+</style>
     }
   </style>
 </head>
@@ -380,9 +437,9 @@ function addNewCard() {
   }
 
 function startCreating() {
-    document.getElementById("card-creator").scrollIntoView({
-        behavior: "smooth"
-    });
+    document.querySelector("main").style.display = "none";
+    document.getElementById("card-creator").style.display = "flex";
+    window.scrollTo(0, 0);
 }
   </script>
 
