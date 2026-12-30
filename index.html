@@ -264,9 +264,9 @@
       artists and memories.
     </p>
 
-    <button class="create-button" onclick="startCreating()">
-      🎧 CREATE YOUR CARDS
-    </button>
+    <button class="create-button" onclick="document.getElementById('card-creator').scrollIntoView({behavior: 'smooth'});">
+    🎧 CREATE YOUR CARDS
+</button>
 
     <div class="cards">
 
@@ -377,6 +377,12 @@
 
 function addNewCard() {
     document.getElementById("title").focus();
+  }
+
+function startCreating() {
+    document.getElementById("card-creator").scrollIntoView({
+        behavior: "smooth"
+    });
 }
   </script>
 
