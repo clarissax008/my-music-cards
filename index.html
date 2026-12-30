@@ -1,582 +1,568 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#050507">
-<title>My Cards — eigene Karten erstellen</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050505">
+<title>MY CARDS — Create Your Cards</title>
 
 <style>
-:root{
-  --bg:#050507;
-  --panel:#0d0d12;
-  --panel2:#14141b;
-  --line:#282832;
-  --text:#fff;
-  --muted:#a9a9b5;
-  --pink:#ff4fd8;
-  --blue:#5bc8ff;
-  --green:#62f4b2;
-  --yellow:#ffe66d;
-  --purple:#9b7bff;
+* {
+  box-sizing: border-box;
 }
 
-*{box-sizing:border-box}
-
-html{
-  scroll-behavior:smooth;
+html {
+  scroll-behavior: smooth;
 }
 
-body{
-  margin:0;
+body {
+  margin: 0;
   background:
-    radial-gradient(circle at 15% 5%,#ff4fd81c,transparent 28%),
-    radial-gradient(circle at 85% 15%,#5bc8ff16,transparent 28%),
-    radial-gradient(circle at 50% 100%,#9b7bff15,transparent 32%),
-    var(--bg);
-  color:var(--text);
-  font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    radial-gradient(circle at 15% 10%, rgba(255,0,180,.12), transparent 28%),
+    radial-gradient(circle at 85% 20%, rgba(0,200,255,.10), transparent 30%),
+    radial-gradient(circle at 50% 90%, rgba(160,0,255,.12), transparent 35%),
+    #050505;
+  color: white;
+  font-family: Arial, Helvetica, sans-serif;
 }
 
-button,input,textarea,select{
-  font:inherit;
+button,
+input,
+select {
+  font: inherit;
 }
 
-button{
-  cursor:pointer;
+button {
+  cursor: pointer;
 }
 
-a{
-  color:inherit;
+.hidden {
+  display: none !important;
 }
 
-.rainbow{
-  background:
-    linear-gradient(
-      110deg,
-      #ff4fd8,
-      #ff7b55,
-      #ffe66d,
-      #62f4b2,
-      #5bc8ff,
-      #9b7bff,
-      #ff4fd8
-    );
-  background-size:240% 240%;
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
-  animation:rainbow 9s ease infinite;
+/* ---------- HEADER ---------- */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(20px);
+  background: rgba(5,5,5,.82);
+  border-bottom: 1px solid rgba(255,255,255,.08);
 }
 
-@keyframes rainbow{
-  50%{
-    background-position:100% 50%;
-  }
+.nav {
+  max-width: 1200px;
+  margin: auto;
+  padding: 18px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
-header{
-  position:sticky;
-  top:0;
-  z-index:20;
-  background:#050507dd;
-  backdrop-filter:blur(18px);
-  border-bottom:1px solid #ffffff12;
+.logo {
+  font-size: 25px;
+  font-weight: 1000;
+  letter-spacing: -1px;
 }
 
-.nav{
-  max-width:1180px;
-  margin:auto;
-  padding:16px 20px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
+.rainbow {
+  background: linear-gradient(
+    100deg,
+    #ff36d1,
+    #ff7654,
+    #ffe65a,
+    #59f6b3,
+    #55cfff,
+    #a477ff,
+    #ff36d1
+  );
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: rainbow 8s ease infinite;
 }
 
-.logo{
-  font-size:24px;
-  font-weight:900;
-  letter-spacing:-.05em;
-  text-decoration:none;
+@keyframes rainbow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 
-.nav button{
-  background:none;
-  border:0;
-  color:#ddd;
+/* ---------- GENERAL ---------- */
+
+main {
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 22px 100px;
 }
 
-main{
-  max-width:1180px;
-  margin:auto;
-  padding:34px 20px 90px;
+section {
+  padding: 70px 0;
 }
 
-.hero{
-  min-height:72vh;
-  display:grid;
-  place-items:center;
-  text-align:center;
-  padding:50px 0;
+h1,
+h2,
+h3 {
+  margin-top: 0;
 }
 
-.eyebrow{
-  display:inline-flex;
-  padding:8px 12px;
-  border:1px solid #fff2;
-  border-radius:999px;
-  background:#ffffff08;
-  color:#bbb;
-  font-size:13px;
+.muted {
+  color: #a4a4ae;
 }
 
-.hero h1{
-  font-size:clamp(54px,11vw,120px);
-  line-height:.9;
-  margin:22px 0 18px;
-  letter-spacing:-.075em;
+.panel {
+  background: rgba(18,18,23,.82);
+  border: 1px solid rgba(255,255,255,.10);
+  border-radius: 25px;
+  padding: 25px;
+  box-shadow: 0 30px 100px rgba(0,0,0,.35);
 }
 
-.hero p{
-  max-width:680px;
-  margin:0 auto 30px;
-  color:var(--muted);
-  font-size:18px;
-  line-height:1.55;
+.btn {
+  border: 1px solid rgba(255,255,255,.15);
+  background: rgba(255,255,255,.06);
+  color: white;
+  border-radius: 14px;
+  padding: 13px 18px;
+  font-weight: 800;
 }
 
-.hero-actions{
-  display:flex;
-  gap:12px;
-  justify-content:center;
-  flex-wrap:wrap;
+.btn:hover {
+  transform: translateY(-1px);
 }
 
-.btn{
-  border:1px solid #fff2;
-  background:#111117;
-  color:#fff;
-  padding:13px 18px;
-  border-radius:14px;
-  font-weight:800;
+.btn.primary {
+  border: none;
+  background: linear-gradient(
+    110deg,
+    #ff36d1,
+    #a477ff,
+    #55cfff
+  );
+  box-shadow: 0 15px 50px rgba(170,70,255,.25);
 }
 
-.btn.primary{
-  border:0;
-  background:
-    linear-gradient(
-      110deg,
-      #ff4fd8,
-      #9b7bff,
-      #5bc8ff
-    );
-  box-shadow:0 12px 45px #9b7bff24;
+.btn.green {
+  background: linear-gradient(
+    110deg,
+    #4bf3a8,
+    #55cfff
+  );
+  color: #03100b;
+  border: none;
 }
 
-.btn.ghost{
-  background:#ffffff08;
+.btn.danger {
+  background: rgba(255,50,80,.12);
+  border-color: rgba(255,50,80,.4);
+  color: #ff9eac;
 }
 
-.btn.danger{
-  background:#2a1018;
-  border-color:#ff557755;
-  color:#ffb4c5;
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
-.section{
-  padding:42px 0;
+/* ---------- HERO ---------- */
+
+.hero {
+  min-height: 82vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
 }
 
-.section-head{
-  display:flex;
-  justify-content:space-between;
-  align-items:end;
-  gap:18px;
-  margin-bottom:20px;
+.hero-label {
+  display: inline-block;
+  padding: 8px 13px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.04);
+  border-radius: 999px;
+  color: #bbb;
+  font-size: 13px;
 }
 
-.section h2{
-  font-size:34px;
-  margin:0 0 7px;
-  letter-spacing:-.04em;
+.hero h1 {
+  font-size: clamp(65px, 13vw, 145px);
+  line-height: .85;
+  letter-spacing: -.08em;
+  margin: 25px 0;
 }
 
-.muted{
-  color:var(--muted);
+.hero p {
+  max-width: 700px;
+  margin: auto;
+  color: #aaa;
+  font-size: 18px;
+  line-height: 1.6;
 }
 
-.panel{
-  background:#0d0d12cc;
-  border:1px solid #ffffff13;
-  border-radius:24px;
-  padding:22px;
-  box-shadow:0 20px 80px #0007;
+/* ---------- FORMS ---------- */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+  gap: 15px;
 }
 
-.grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
-  gap:14px;
-}
-
-label{
-  display:block;
-  color:#bbb;
-  font-size:13px;
-  margin:0 0 7px;
+label {
+  display: block;
+  font-size: 13px;
+  color: #aaa;
+  margin-bottom: 7px;
 }
 
 input,
-textarea,
-select{
-  width:100%;
-  background:#08080c;
-  border:1px solid #ffffff18;
-  color:#fff;
-  border-radius:12px;
-  padding:12px;
-  outline:none;
-}
-
-textarea{
-  min-height:100px;
-  resize:vertical;
+select {
+  width: 100%;
+  padding: 13px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: #08080b;
+  color: white;
+  outline: none;
 }
 
 input:focus,
-textarea:focus,
-select:focus{
-  border-color:#ffffff55;
-  box-shadow:0 0 0 3px #ff4fd81a;
+select:focus {
+  border-color: #b477ff;
+  box-shadow: 0 0 0 3px rgba(180,119,255,.12);
 }
 
-.theme{
-  border:1px solid #fff2;
-  background:#ffffff05;
-  border-radius:18px;
-  padding:18px;
-  min-height:120px;
-  color:#fff;
-  text-align:left;
+/* ---------- STEPS ---------- */
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(5,1fr);
+  gap: 10px;
+  margin-bottom: 20px;
 }
 
-.theme strong{
-  display:block;
-  margin-bottom:7px;
+.step {
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.08);
+  color: #777;
+  font-size: 12px;
 }
 
-.theme small{
-  color:#aaa;
+.step.active {
+  color: white;
+  border-color: rgba(255,255,255,.25);
+  background: rgba(255,255,255,.06);
 }
 
-.theme.active{
-  border-color:#ff4fd8aa;
-  box-shadow:
-    0 0 0 1px #5bc8ff55 inset;
+/* ---------- THEMES ---------- */
+
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+  gap: 13px;
 }
 
-.pills{
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
+.theme {
+  padding: 20px;
+  min-height: 130px;
+  border-radius: 18px;
+  text-align: left;
+  background: rgba(255,255,255,.04);
+  color: white;
+  border: 1px solid rgba(255,255,255,.10);
 }
 
-.pill{
-  padding:8px 11px;
-  border:1px solid #fff2;
-  background:#ffffff07;
-  border-radius:999px;
-  color:#ddd;
-  font-size:13px;
+.theme strong {
+  display: block;
+  margin-bottom: 8px;
 }
 
-.steps{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:10px;
-  margin-bottom:24px;
+.theme span {
+  color: #aaa;
+  font-size: 13px;
 }
 
-.step{
-  padding:12px;
-  border:1px solid #fff1;
-  background:#ffffff05;
-  border-radius:14px;
-  color:#888;
-  font-size:13px;
+.theme.selected {
+  border-color: #ff36d1;
+  box-shadow: inset 0 0 0 1px rgba(80,210,255,.3);
 }
 
-.step.on{
-  color:#fff;
-  border-color:#ffffff35;
-  background:#ffffff0b;
+/* ---------- SONGS ---------- */
+
+.song-row {
+  display: grid;
+  grid-template-columns: 35px 1fr 1fr 45px;
+  gap: 8px;
+  margin-bottom: 8px;
+  align-items: center;
 }
 
-.song-row{
-  display:grid;
-  grid-template-columns:52px 1fr 1fr 42px;
-  gap:8px;
-  align-items:center;
-  margin-bottom:8px;
+.song-number {
+  color: #777;
+  text-align: center;
 }
 
-.num{
-  text-align:center;
-  color:#888;
+.icon {
+  width: 45px;
+  height: 45px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,.12);
+  color: white;
+  background: rgba(255,255,255,.05);
 }
 
-.mini{
-  padding:9px 10px;
-}
+/* ---------- ANALYSIS ---------- */
 
-.iconbtn{
-  width:42px;
-  height:42px;
-  border-radius:11px;
-  border:1px solid #fff2;
-  background:#ffffff08;
-  color:#fff;
-}
-
-.card-grid{
-  display:grid;
-  grid-template-columns:
-    repeat(auto-fill,minmax(180px,1fr));
-  gap:15px;
-  margin-top:20px;
-}
-
-.play-card{
-  min-height:255px;
-  border-radius:20px;
-  padding:16px;
-  position:relative;
-  overflow:hidden;
-  border:1px solid #ffffff2a;
-  color:#fff;
-  box-shadow:0 18px 45px #0008;
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  text-align:left;
-}
-
-.play-card::after{
-  content:"";
-  position:absolute;
-  inset:-70%;
-  background:
-    linear-gradient(
-      115deg,
-      transparent 44%,
-      #ffffff12 49%,
-      transparent 55%
-    );
-  transform:rotate(12deg);
-  pointer-events:none;
-  animation:shimmer 7s linear infinite;
-}
-
-@keyframes shimmer{
-  to{
-    transform:
-      translateX(20%)
-      rotate(12deg);
-  }
-}
-
-.card-num{
-  font-size:12px;
-  color:#ffffff99;
-}
-
-.card-song{
-  font-size:20px;
-  font-weight:900;
-  line-height:1.05;
-}
-
-.card-artist{
-  color:#ffffffaa;
-  margin-top:6px;
-}
-
-.card-footer{
-  display:flex;
-  justify-content:space-between;
-  align-items:end;
-  gap:10px;
-  font-size:11px;
-  color:#ffffff77;
-}
-
-.qr{
-  width:52px;
-  height:52px;
-  background:#fff;
-  padding:3px;
-  border-radius:8px;
-  color:#000;
-  display:grid;
-  place-items:center;
-  font-weight:900;
-  font-size:12px;
-}
-
-.editor-layout{
-  display:grid;
-  grid-template-columns:300px 1fr;
-  gap:18px;
-}
-
-.preview-wrap{
-  display:grid;
-  place-items:center;
-  min-height:420px;
-  background:#08080c;
-  border:1px solid #fff1;
-  border-radius:20px;
-}
-
-.large-card{
-  width:min(330px,80vw);
-  min-height:470px;
-  border-radius:28px;
-  padding:24px;
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  box-shadow:0 30px 80px #000b;
-  border:1px solid #ffffff30;
-}
-
-.box-preview{
-  width:min(600px,90vw);
-  aspect-ratio:1.7;
-  border-radius:28px;
+.analysis {
+  margin-top: 20px;
+  border-radius: 18px;
+  padding: 18px;
   background:
     linear-gradient(
       120deg,
-      #15151d,
-      #050507
+      rgba(255,54,209,.08),
+      rgba(85,207,255,.08)
     );
-  border:1px solid #fff2;
-  display:grid;
-  place-items:center;
-  text-align:center;
-  position:relative;
-  overflow:hidden;
-  margin:auto;
+  border: 1px solid rgba(255,255,255,.08);
 }
 
-.box-preview::before{
-  content:"";
-  position:absolute;
-  inset:-30%;
+.analysis-title {
+  font-weight: 900;
+  margin-bottom: 10px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag {
+  border-radius: 999px;
+  padding: 7px 10px;
+  background: rgba(255,255,255,.07);
+  color: #ddd;
+  font-size: 12px;
+}
+
+/* ---------- CARDS ---------- */
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(205px,1fr));
+  gap: 16px;
+}
+
+.music-card {
+  position: relative;
+  min-height: 295px;
+  border-radius: 23px;
+  padding: 18px;
+  color: white;
+  border: 1px solid rgba(255,255,255,.18);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 20px 50px rgba(0,0,0,.55);
+  text-align: left;
+}
+
+.music-card::after {
+  content: "";
+  position: absolute;
+  width: 150%;
+  height: 50px;
+  left: -30%;
+  top: 45%;
+  background: rgba(255,255,255,.09);
+  transform: rotate(-35deg);
+  filter: blur(14px);
+  pointer-events: none;
+}
+
+.card-top {
+  position: relative;
+  z-index: 2;
+  font-size: 11px;
+  color: rgba(255,255,255,.7);
+}
+
+.card-main {
+  position: relative;
+  z-index: 2;
+}
+
+.card-title {
+  font-size: 21px;
+  line-height: 1.05;
+  font-weight: 900;
+}
+
+.card-artist {
+  margin-top: 7px;
+  color: rgba(255,255,255,.7);
+}
+
+.card-bottom {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+}
+
+.qr {
+  width: 62px;
+  height: 62px;
+  border-radius: 8px;
+  background: white;
+  padding: 4px;
+}
+
+.qr img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.spotify-link {
+  font-size: 10px;
+  color: rgba(255,255,255,.7);
+}
+
+/* ---------- DESIGNER ---------- */
+
+.designer {
+  display: grid;
+  grid-template-columns: 310px 1fr;
+  gap: 20px;
+}
+
+.big-card {
+  width: min(350px,90%);
+  min-height: 500px;
+  margin: auto;
+  border-radius: 30px;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid rgba(255,255,255,.2);
+  box-shadow: 0 30px 90px rgba(0,0,0,.6);
+}
+
+/* ---------- BOX ---------- */
+
+.box-preview {
+  width: min(700px,100%);
+  aspect-ratio: 1.7;
+  margin: auto;
+  border-radius: 30px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  overflow: hidden;
+  position: relative;
   background:
-    linear-gradient(
-      120deg,
-      #ff4fd822,
-      #ffe66d22,
-      #62f4b222,
-      #5bc8ff22,
-      #9b7bff22
-    );
-  filter:blur(20px);
+    radial-gradient(circle at 20% 30%,rgba(255,54,209,.2),transparent 30%),
+    radial-gradient(circle at 80% 60%,rgba(85,207,255,.2),transparent 35%),
+    #09090d;
+  border: 1px solid rgba(255,255,255,.14);
 }
 
-.box-content{
-  position:relative;
-  z-index:1;
+.box-content {
+  position: relative;
+  z-index: 2;
 }
 
-.box-name{
-  font-size:clamp(42px,8vw,82px);
-  font-weight:1000;
-  letter-spacing:-.07em;
+.box-title {
+  font-size: clamp(45px,9vw,95px);
+  font-weight: 1000;
+  letter-spacing: -.08em;
 }
 
-.hidden{
-  display:none!important;
+.box-subtitle {
+  margin-top: 8px;
+  color: #aaa;
 }
 
-.toast{
-  position:fixed;
-  right:18px;
-  bottom:18px;
-  z-index:99;
-  background:#15151d;
-  border:1px solid #fff2;
-  padding:13px 16px;
-  border-radius:13px;
-  box-shadow:0 15px 50px #000b;
+/* ---------- TOAST ---------- */
+
+.toast {
+  position: fixed;
+  z-index: 999;
+  right: 18px;
+  bottom: 18px;
+  padding: 14px 17px;
+  border-radius: 13px;
+  background: #17171e;
+  border: 1px solid rgba(255,255,255,.12);
+  box-shadow: 0 20px 60px rgba(0,0,0,.7);
 }
 
-footer{
-  padding:30px 20px;
-  text-align:center;
-  color:#666;
-  border-top:1px solid #fff1;
+/* ---------- FOOTER ---------- */
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #555;
+  border-top: 1px solid rgba(255,255,255,.06);
 }
 
-@media(max-width:720px){
+/* ---------- PRINT ---------- */
 
-  .steps{
-    grid-template-columns:repeat(2,1fr);
-  }
-
-  .editor-layout{
-    grid-template-columns:1fr;
-  }
-
-  .song-row{
-    grid-template-columns:32px 1fr 1fr 40px;
-  }
-
-  .section-head{
-    align-items:start;
-    flex-direction:column;
-  }
-
-  .hero{
-    min-height:65vh;
-  }
-
-  .hero h1{
-    font-size:clamp(55px,17vw,100px);
-  }
-
-}
-
-@media print{
+@media print {
 
   header,
   .hero,
-  .steps,
   .no-print,
   footer,
-  .panel>.section-head{
-    display:none!important;
+  .steps,
+  .analysis {
+    display: none !important;
   }
 
-  body{
-    background:#fff;
-    color:#000;
+  body {
+    background: white;
+    color: black;
   }
 
-  .section{
-    display:block!important;
+  main {
+    max-width: none;
   }
 
-  .play-card{
-    break-inside:avoid;
-    color:#fff;
+  section {
+    padding: 10px;
   }
 
-  .card-grid{
-    grid-template-columns:repeat(3,1fr);
+  .card-grid {
+    grid-template-columns: repeat(3,1fr);
   }
 
+  .music-card {
+    break-inside: avoid;
+  }
+}
+
+@media(max-width:750px) {
+
+  .steps {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .designer {
+    grid-template-columns: 1fr;
+  }
+
+  .song-row {
+    grid-template-columns: 30px 1fr 1fr 42px;
+  }
+
+  .hero h1 {
+    font-size: 70px;
+  }
 }
 </style>
 </head>
@@ -586,26 +572,32 @@ footer{
 <header>
   <div class="nav">
 
-    <a href="#top" class="logo rainbow">
+    <div class="logo rainbow">
       MY CARDS
-    </a>
+    </div>
 
-    <button onclick="scrollToId('builder')">
-      Meine Karten
+    <button
+      class="btn"
+      onclick="goTo('create')">
+      Create Your Cards
     </button>
 
   </div>
 </header>
 
 
-<main id="top">
+<main>
+
+<!-- =========================================================
+     HERO
+========================================================= -->
 
 <section class="hero">
 
   <div>
 
-    <div class="eyebrow">
-      DEINE MUSIK · DEINE THEMEN · DEINE KARTEN
+    <div class="hero-label">
+      YOUR MUSIC · YOUR CARDS · YOUR RULES
     </div>
 
     <h1 class="rainbow">
@@ -614,23 +606,18 @@ footer{
 
     <p>
       Erstelle dein eigenes Musik-Kartenspiel.
-      Wähle dein Thema, füge deine Songs hinzu,
-      gestalte jede Karte und drucke am Ende
-      dein eigenes Set.
+      Gib dein Thema ein, füge deine Songs hinzu
+      und lass MY CARDS passende Tracks finden.
+      Danach gestaltest du deine Karten und deine Box.
     </p>
 
-    <div class="hero-actions">
+    <div class="actions"
+         style="justify-content:center;margin-top:30px">
 
       <button
         class="btn primary"
-        onclick="startBuilder()">
-        Design My Cards →
-      </button>
-
-      <button
-        class="btn ghost"
-        onclick="scrollToId('themes')">
-        Themes ansehen
+        onclick="goTo('create')">
+        Create Your Cards →
       </button>
 
     </div>
@@ -640,148 +627,70 @@ footer{
 </section>
 
 
-<section class="section" id="themes">
+<!-- =========================================================
+     CREATE
+========================================================= -->
 
-  <div class="section-head">
-
-    <div>
-
-      <h2 class="rainbow">
-        1 · Add My Theme
-      </h2>
-
-      <div class="muted">
-        Wie soll dein Spiel aussehen?
-      </div>
-
-    </div>
-
-  </div>
-
-
-  <div class="panel">
-
-    <div
-      class="grid"
-      id="themeGrid">
-    </div>
-
-
-    <div style="margin-top:16px">
-
-      <label>
-        Dein eigenes Theme / Beschreibung
-      </label>
-
-      <input
-        id="themeInput"
-        placeholder="z. B. schwarzer Organza, Regenbogen, Techno, dreamy...">
-
-    </div>
-
-  </div>
-
-</section>
-
-
-<section
-  class="section"
-  id="builder">
-
-  <div class="section-head">
-
-    <div>
-
-      <h2 class="rainbow">
-        2 · Deine Karten erstellen
-      </h2>
-
-      <div class="muted">
-        Alles hier ist direkt bearbeitbar.
-      </div>
-
-    </div>
-
-  </div>
-
+<section id="create">
 
   <div class="steps">
 
-    <div class="step on">
-      01 Theme
+    <div id="step1"
+         class="step active">
+      01 · THEME
     </div>
 
-    <div class="step on">
-      02 Songs
+    <div id="step2"
+         class="step">
+      02 · SONGS
     </div>
 
-    <div
-      class="step"
-      id="step3">
-      03 Karten
+    <div id="step3"
+         class="step">
+      03 · CARDS
     </div>
 
-    <div
-      class="step"
-      id="step4">
-      04 Box
+    <div id="step4"
+         class="step">
+      04 · DESIGN
+    </div>
+
+    <div id="step5"
+         class="step">
+      05 · BOX
     </div>
 
   </div>
 
 
-  <div class="panel">
+  <!-- THEME -->
 
-    <div class="grid">
+  <div id="themePanel"
+       class="panel">
 
-      <div>
+    <h2 class="rainbow">
+      Create Your Cards
+    </h2>
 
-        <label>
-          Kartenanzahl
-        </label>
-
-        <input
-          id="count"
-          type="number"
-          min="5"
-          max="100"
-          value="20">
-
-      </div>
+    <p class="muted">
+      Was für eine Musik-Welt möchtest du?
+    </p>
 
 
-      <div>
-
-        <label>
-          Song-Vorschläge
-        </label>
-
-        <select id="suggestMode">
-
-          <option value="manual">
-            Nur meine Songs
-          </option>
-
-          <option value="smart">
-            Passende Vorschläge ergänzen
-          </option>
-
-        </select>
-
-      </div>
+    <div class="theme-grid"
+         id="themeGrid">
+    </div>
 
 
-      <div>
+    <div style="margin-top:20px">
 
-        <label>
-          Stil / Künstler für Vorschläge
-        </label>
+      <label>
+        Oder beschreibe dein eigenes Thema
+      </label>
 
-        <input
-          id="styleInput"
-          placeholder="z. B. Techno, Indie, Hardstyle">
-
-      </div>
+      <input
+        id="customTheme"
+        placeholder="z. B. Techno, Hardcore, Hardstyle">
 
     </div>
 
@@ -789,165 +698,133 @@ footer{
     <div style="margin-top:20px">
 
       <label>
-        Meine Songs (Titel — Interpret)
+        Wie viele Karten möchtest du?
       </label>
 
-      <div id="songRows">
-      </div>
-
+      <input
+        id="cardAmount"
+        type="number"
+        min="5"
+        max="500"
+        value="50">
 
       <div
-        class="hero-actions"
-        style="justify-content:flex-start;margin-top:12px">
+        class="muted"
+        style="font-size:12px;margin-top:7px">
 
-        <button
-          class="btn ghost"
-          onclick="addSong()">
-          + Song hinzufügen
-        </button>
-
-        <button
-          class="btn ghost"
-          onclick="fillSuggestions()">
-          ✦ passende Vorschläge
-        </button>
-
-        <button
-          class="btn primary"
-          onclick="createCards()">
-          🃏 Karten erstellen
-        </button>
+        Mindestens 5 Karten · bis zu 500 Karten
 
       </div>
+
+    </div>
+
+
+    <div class="actions"
+         style="margin-top:20px">
+
+      <button
+        class="btn primary"
+        onclick="continueToSongs()">
+        Weiter zu meinen Songs →
+      </button>
 
     </div>
 
   </div>
 
-</section>
+
+  <!-- SONGS -->
+
+  <div id="songPanel"
+       class="panel hidden"
+       style="margin-top:20px">
+
+    <h2 class="rainbow">
+      Deine 5 Start-Songs
+    </h2>
+
+    <p class="muted">
+      Gib mindestens fünf Songs ein.
+      MY CARDS analysiert daraus deinen gewünschten Musikstil
+      und ergänzt anschließend passende Songs.
+    </p>
 
 
-<section
-  class="section hidden"
-  id="cardsSection">
-
-  <div class="section-head">
-
-    <div>
-
-      <h2 class="rainbow">
-        3 · Edit Cards
-      </h2>
-
-      <div class="muted">
-        Klicke eine Karte an,
-        um sie einzeln zu bearbeiten.
-      </div>
-
+    <div id="songRows">
     </div>
 
 
-    <div class="hero-actions no-print">
+    <div class="actions"
+         style="margin-top:15px">
 
       <button
-        class="btn ghost"
-        onclick="addCard()">
-        + Karte
+        class="btn"
+        onclick="addSongRow()">
+        + weiteren Song
       </button>
 
       <button
         class="btn primary"
-        onclick="window.print()">
-        🖨 Drucken / PDF
+        onclick="analyzeSongs()">
+        Songs analysieren →
       </button>
 
     </div>
 
-  </div>
+
+    <div id="analysisBox"
+         class="analysis hidden">
+
+      <div class="analysis-title">
+        ✦ MY CARDS Analyse
+      </div>
+
+      <div
+        id="analysisText"
+        class="muted">
+      </div>
+
+      <div
+        id="analysisTags"
+        class="tags"
+        style="margin-top:12px">
+      </div>
+
+    </div>
 
 
-  <div class="editor-layout">
+    <div id="suggestionArea"
+         class="hidden"
+         style="margin-top:20px">
 
+      <h3>
+        Passende Songs
+      </h3>
 
-    <div class="panel no-print">
+      <p class="muted">
+        Diese Vorschläge wurden passend zu deinem Thema
+        und deinen Start-Songs ausgewählt.
+      </p>
 
-      <label>
-        Ausgewählte Karte
-      </label>
-
-      <select
-        id="cardSelect"
-        onchange="selectCard(+this.value)">
-      </select>
-
-
-      <div style="margin-top:14px">
-
-        <label>
-          Song
-        </label>
-
-        <input
-          id="editSong"
-          oninput="updateSelected()">
-
+      <div
+        id="suggestionList"
+        class="tags">
       </div>
 
 
-      <div style="margin-top:10px">
-
-        <label>
-          Interpret
-        </label>
-
-        <input
-          id="editArtist"
-          oninput="updateSelected()">
-
-      </div>
-
-
-      <div style="margin-top:10px">
-
-        <label>
-          Farbverlauf
-        </label>
-
-        <select
-          id="editGradient"
-          onchange="updateSelected()">
-
-          <option value="g1">
-            Pink → Orange
-          </option>
-
-          <option value="g2">
-            Grün → Blau
-          </option>
-
-          <option value="g3">
-            Blau → Lila
-          </option>
-
-          <option value="g4">
-            Gelb → Pink
-          </option>
-
-          <option value="g5">
-            Regenbogen
-          </option>
-
-        </select>
-
-      </div>
-
-
-      <div style="margin-top:16px">
+      <div class="actions"
+           style="margin-top:18px">
 
         <button
-          class="btn danger"
-          onclick="deleteSelected()">
-          Karte löschen
+          class="btn green"
+          onclick="addSuggestions()">
+          ✦ Vorschläge hinzufügen
+        </button>
+
+        <button
+          class="btn"
+          onclick="generateMoreSuggestions()">
+          Weitere Vorschläge
         </button>
 
       </div>
@@ -955,34 +832,204 @@ footer{
     </div>
 
 
-    <div class="panel">
+    <div class="actions"
+         style="margin-top:25px">
+
+      <button
+        class="btn primary"
+        onclick="saveCardsAndContinue()">
+        Save Cards →
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <!-- CARDS -->
+
+  <div id="cardsPanel"
+       class="panel hidden"
+       style="margin-top:20px">
+
+    <div style="
+      display:flex;
+      justify-content:space-between;
+      align-items:end;
+      gap:15px;
+      flex-wrap:wrap;
+    ">
+
+      <div>
+
+        <h2 class="rainbow">
+          Your Cards
+        </h2>
+
+        <p class="muted">
+          Deine Karten sind erstellt.
+          Jede Karte bekommt einen Spotify-QR-Code.
+        </p>
+
+      </div>
+
+      <div class="actions">
+
+        <button
+          class="btn"
+          onclick="addManualSong()">
+          + Song
+        </button>
+
+        <button
+          class="btn primary"
+          onclick="openDesigner()">
+          Design My Cards →
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <div
+      id="cardGrid"
+      class="card-grid"
+      style="margin-top:25px">
+    </div>
+
+  </div>
+
+
+  <!-- DESIGNER -->
+
+  <div id="designPanel"
+       class="panel hidden"
+       style="margin-top:20px">
+
+    <h2 class="rainbow">
+      Design My Cards
+    </h2>
+
+    <p class="muted">
+      Wähle eine Karte aus und gestalte sie.
+      Der Spotify-QR-Code bleibt dabei erhalten.
+    </p>
+
+
+    <div class="designer">
+
+      <div>
+
+        <label>
+          Karte auswählen
+        </label>
+
+        <select
+          id="designSelect"
+          onchange="selectDesignCard()">
+        </select>
+
+
+        <div style="margin-top:15px">
+
+          <label>
+            Song
+          </label>
+
+          <input
+            id="designTitle"
+            oninput="updateDesign()">
+
+        </div>
+
+
+        <div style="margin-top:10px">
+
+          <label>
+            Interpret
+          </label>
+
+          <input
+            id="designArtist"
+            oninput="updateDesign()">
+
+        </div>
+
+
+        <div style="margin-top:10px">
+
+          <label>
+            Design
+          </label>
+
+          <select
+            id="designGradient"
+            onchange="updateDesign()">
+
+            <option value="rainbow">
+              Rainbow Organza
+            </option>
+
+            <option value="pink">
+              Pink / Orange
+            </option>
+
+            <option value="blue">
+              Blue / Purple
+            </option>
+
+            <option value="green">
+              Green / Blue
+            </option>
+
+            <option value="yellow">
+              Yellow / Pink
+            </option>
+
+            <option value="black">
+              Black / Chrome
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <div class="actions"
+             style="margin-top:20px">
+
+          <button
+            class="btn"
+            onclick="saveCardsFile()">
+            Save Cards
+          </button>
+
+          <button
+            class="btn primary"
+            onclick="openBoxDesigner()">
+            Design My Box →
+          </button>
+
+        </div>
+
+      </div>
+
 
       <div
-        id="cards"
-        class="card-grid">
-      </div>
+        style="
+          min-height:500px;
+          display:grid;
+          place-items:center;
+          background:#08080b;
+          border-radius:20px;
+        ">
 
-    </div>
+        <div
+          id="bigCard"
+          class="big-card">
+        </div>
 
-  </div>
-
-</section>
-
-
-<section
-  class="section hidden"
-  id="boxSection">
-
-  <div class="section-head">
-
-    <div>
-
-      <h2 class="rainbow">
-        4 · Design My Box
-      </h2>
-
-      <div class="muted">
-        Deine Box mit deinem eigenen Namen.
       </div>
 
     </div>
@@ -990,14 +1037,27 @@ footer{
   </div>
 
 
-  <div class="panel">
+  <!-- BOX -->
+
+  <div id="boxPanel"
+       class="panel hidden"
+       style="margin-top:20px">
+
+    <h2 class="rainbow">
+      Design My Box
+    </h2>
+
+    <p class="muted">
+      Jetzt bekommt dein komplettes Spiel noch seine eigene Box.
+    </p>
+
 
     <div class="grid">
 
       <div>
 
         <label>
-          Name auf der Box
+          Name
         </label>
 
         <input
@@ -1015,8 +1075,8 @@ footer{
         </label>
 
         <input
-          id="boxSub"
-          value="MY OWN MUSIC GAME"
+          id="boxSubtitle"
+          value="YOUR MUSIC · YOUR CARDS"
           oninput="renderBox()">
 
       </div>
@@ -1025,11 +1085,11 @@ footer{
       <div>
 
         <label>
-          Dein Name
+          Erstellt von
         </label>
 
         <input
-          id="creator"
+          id="boxCreator"
           placeholder="z. B. Clarissa"
           oninput="renderBox()">
 
@@ -1039,22 +1099,18 @@ footer{
 
 
     <div
-      style="margin-top:20px"
+      id="boxPreview"
       class="box-preview"
-      id="boxPreview">
+      style="margin-top:25px">
 
       <div class="box-content">
 
-        <div class="box-name rainbow">
+        <div class="box-title rainbow">
           MY CARDS
         </div>
 
-        <div>
-          MY OWN MUSIC GAME
-        </div>
-
-        <div
-          style="margin-top:14px;color:#aaa">
+        <div class="box-subtitle">
+          YOUR MUSIC · YOUR CARDS
         </div>
 
       </div>
@@ -1063,19 +1119,19 @@ footer{
 
 
     <div
-      class="hero-actions"
-      style="margin-top:18px">
+      class="actions"
+      style="margin-top:20px">
 
       <button
         class="btn primary"
-        onclick="saveProject()">
-        💾 Projekt speichern
+        onclick="window.print()">
+        🖨 Karten / Box drucken
       </button>
 
       <button
-        class="btn ghost"
-        onclick="window.print()">
-        🖨 Druckversion
+        class="btn"
+        onclick="downloadProject()">
+        💾 Projekt speichern
       </button>
 
     </div>
@@ -1088,7 +1144,7 @@ footer{
 
 
 <footer>
-  MY CARDS · Deine Musik. Deine Regeln.
+  MY CARDS · Your Music. Your Cards. Your Game.
 </footer>
 
 
@@ -1100,215 +1156,694 @@ footer{
 
 <script>
 
+/* =========================================================
+   MY CARDS APP
+========================================================= */
+
+const state = {
+
+  theme: "",
+
+  amount: 50,
+
+  songs: [],
+
+  suggestions: [],
+
+  cards: [],
+
+  selectedCard: 0,
+
+  suggestionSeed: 0
+
+};
+
+
+/* =========================================================
+   THEMES
+========================================================= */
+
 const themes = [
 
-  [
-    "Neon Rainbow",
-    "Schwarz, irisierender Regenbogen, Organza-Glanz"
-  ],
+  {
+    name: "Techno / Hardcore / Hardstyle",
+    description:
+      "Druckvoll, elektronisch, schnell, Club und Festival"
+  },
 
-  [
-    "Techno Night",
-    "Schwarz, Chrom, Club-Licht und harte Kontraste"
-  ],
+  {
+    name: "Indie",
+    description:
+      "Gitarren, Alternative, melancholisch und modern"
+  },
 
-  [
-    "Dreamy",
-    "Schwarz, Pastell, weich, verträumt und schimmernd"
-  ],
+  {
+    name: "2000s",
+    description:
+      "Hits, Party, Pop, Dance und Nostalgie"
+  },
 
-  [
-    "Romantic",
-    "Schwarz, Pink, Violett und elegante Verläufe"
-  ],
+  {
+    name: "Dark",
+    description:
+      "Düster, aggressiv, elektronisch und mystisch"
+  },
 
-  [
-    "Playful",
-    "Bunt, frech, Sticker-Feeling und verspielte Formen"
-  ]
+  {
+    name: "Dreamy",
+    description:
+      "Atmosphärisch, weich, emotional und verträumt"
+  },
+
+  {
+    name: "Custom",
+    description:
+      "Beschreibe dein komplett eigenes Thema"
+  }
 
 ];
 
 
-let state = {
+function renderThemes() {
 
-  theme:"Neon Rainbow",
+  const grid =
+    document.getElementById("themeGrid");
 
-  customTheme:"",
+  grid.innerHTML = themes.map(
+    (theme,index) => {
 
-  songs:[],
+      return `
+        <button
+          class="theme"
+          onclick="chooseTheme(${index})">
 
-  cards:[],
+          <strong>
+            ${escapeHTML(theme.name)}
+          </strong>
 
-  selected:0,
+          <span>
+            ${escapeHTML(theme.description)}
+          </span>
 
-  box:{
-    name:"MY CARDS",
-    sub:"MY OWN MUSIC GAME",
-    creator:""
+        </button>
+      `;
+
+    }
+  ).join("");
+
+}
+
+
+function chooseTheme(index) {
+
+  const buttons =
+    document.querySelectorAll(".theme");
+
+  buttons.forEach(
+    button => button.classList.remove("selected")
+  );
+
+  buttons[index].classList.add("selected");
+
+  state.theme =
+    themes[index].name;
+
+  if (themes[index].name === "Custom") {
+
+    document.getElementById("customTheme").focus();
+
   }
 
-};
-
-
-const gradients = {
-
-  g1:
-    "linear-gradient(145deg,#ff4fd8,#ff7b55,#101014)",
-
-  g2:
-    "linear-gradient(145deg,#62f4b2,#5bc8ff,#08080c)",
-
-  g3:
-    "linear-gradient(145deg,#5bc8ff,#9b7bff,#08080c)",
-
-  g4:
-    "linear-gradient(145deg,#ffe66d,#ff4fd8,#08080c)",
-
-  g5:
-    "linear-gradient(145deg,#ff4fd8,#ffe66d,#62f4b2,#5bc8ff,#9b7bff)"
-
-};
-
-
-function $(id){
-
-  return document.getElementById(id);
-
 }
 
 
-function scrollToId(id){
+/* =========================================================
+   START SONGS
+========================================================= */
 
-  $(id)?.scrollIntoView({
-    behavior:"smooth",
-    block:"start"
-  });
+function createInitialSongs() {
 
-}
+  state.songs = [
 
-
-function startBuilder(){
-
-  scrollToId("themes");
-
-  setTimeout(
-    ()=>{
-      scrollToId("builder");
+    {
+      title: "",
+      artist: ""
     },
-    450
-  );
 
-}
-
-
-function toast(t){
-
-  $("toast").textContent=t;
-
-  $("toast").classList.remove("hidden");
-
-  setTimeout(
-    ()=>{
-      $("toast").classList.add("hidden");
+    {
+      title: "",
+      artist: ""
     },
-    2200
-  );
+
+    {
+      title: "",
+      artist: ""
+    },
+
+    {
+      title: "",
+      artist: ""
+    },
+
+    {
+      title: "",
+      artist: ""
+    }
+
+  ];
+
+  renderSongRows();
 
 }
 
 
-function renderThemes(){
+function renderSongRows() {
 
-  $("themeGrid").innerHTML =
-    themes
-      .map(
-        (t,i)=>`
+  const container =
+    document.getElementById("songRows");
 
-          <button
-            class="theme ${state.theme===t[0]?'active':''}"
-            onclick="chooseTheme(${i})">
+  container.innerHTML =
+    state.songs.map(
+      (song,index) => {
 
-            <strong>
-              ${t[0]}
-            </strong>
-
-            <small>
-              ${t[1]}
-            </small>
-
-          </button>
-
-        `
-      )
-      .join("");
-
-}
-
-
-function chooseTheme(i){
-
-  state.theme=themes[i][0];
-
-  renderThemes();
-
-  toast(
-    "Theme: "+state.theme
-  );
-
-}
-
-
-function addSong(
-  title="",
-  artist=""
-){
-
-  state.songs.push({
-    title,
-    artist
-  });
-
-  renderSongs();
-
-}
-
-
-function renderSongs(){
-
-  let rows=$("songRows");
-
-  rows.innerHTML =
-    state.songs
-      .map(
-        (s,i)=>`
-
+        return `
           <div class="song-row">
 
-            <div class="num">
-              ${i+1}
+            <div class="song-number">
+              ${index + 1}
             </div>
 
             <input
-              class="mini"
-              value="${esc(s.title)}"
+              value="${escapeHTML(song.title)}"
               placeholder="Songtitel"
-              oninput="state.songs[${i}].title=this.value">
+              oninput="
+                state.songs[${index}].title=this.value
+              ">
 
             <input
-              class="mini"
-              value="${esc(s.artist)}"
+              value="${escapeHTML(song.artist)}"
               placeholder="Interpret"
-              oninput="state.songs[${i}].artist=this.value">
+              oninput="
+                state.songs[${index}].artist=this.value
+              ">
 
             <button
-              class="iconbtn"
-              onclick="state.songs.splice(${i},1);renderSongs()">
+              class="icon"
+              onclick="removeSong(${index})">
               ×
             </button>
 
           </div>
+        `;
 
+      }
+    ).join("");
+
+}
+
+
+function addSongRow() {
+
+  state.songs.push({
+    title: "",
+    artist: ""
+  });
+
+  renderSongRows();
+
+}
+
+
+function removeSong(index) {
+
+  if (state.songs.length <= 5) {
+
+    toast(
+      "Mindestens 5 Songs brauchst du."
+    );
+
+    return;
+  }
+
+  state.songs.splice(index,1);
+
+  renderSongRows();
+
+}
+
+
+/* =========================================================
+   CONTINUE
+========================================================= */
+
+function continueToSongs() {
+
+  const custom =
+    document
+      .getElementById("customTheme")
+      .value
+      .trim();
+
+  if (custom) {
+
+    state.theme = custom;
+
+  }
+
+  if (!state.theme) {
+
+    state.theme =
+      "Techno / Hardcore / Hardstyle";
+
+  }
+
+
+  const amount =
+    Number(
+      document
+        .getElementById("cardAmount")
+        .value
+    );
+
+
+  if (!amount || amount < 5) {
+
+    toast(
+      "Bitte mindestens 5 Karten auswählen."
+    );
+
+    return;
+
+  }
+
+
+  state.amount =
+    Math.min(
+      500,
+      Math.max(5,amount)
+    );
+
+
+  document
+    .getElementById("themePanel")
+    .classList.add("hidden");
+
+
+  document
+    .getElementById("songPanel")
+    .classList.remove("hidden");
+
+
+  document
+    .getElementById("step2")
+    .classList.add("active");
+
+
+  goTo("songPanel");
+
+}
+
+
+/* =========================================================
+   ANALYSIS
+========================================================= */
+
+function analyzeSongs() {
+
+  const validSongs =
+    state.songs.filter(
+      song =>
+        song.title.trim() &&
+        song.artist.trim()
+    );
+
+
+  if (validSongs.length < 5) {
+
+    toast(
+      "Bitte mindestens 5 vollständige Songs eingeben."
+    );
+
+    return;
+
+  }
+
+
+  const combined =
+    (
+      state.theme +
+      " " +
+      validSongs
+        .map(
+          song =>
+            song.title +
+            " " +
+            song.artist
+        )
+        .join(" ")
+    ).toLowerCase();
+
+
+  let tags = [];
+
+
+  if (
+    combined.includes("techno") ||
+    combined.includes("hardstyle") ||
+    combined.includes("hardcore")
+  ) {
+
+    tags.push(
+      "Electronic",
+      "Club",
+      "High Energy",
+      "Festival"
+    );
+
+  }
+
+
+  if (
+    combined.includes("indie") ||
+    combined.includes("arctic") ||
+    combined.includes("1975")
+  ) {
+
+    tags.push(
+      "Indie",
+      "Alternative",
+      "Guitar"
+    );
+
+  }
+
+
+  if (
+    combined.includes("pop") ||
+    combined.includes("party")
+  ) {
+
+    tags.push(
+      "Pop",
+      "Dance",
+      "Party"
+    );
+
+  }
+
+
+  if (
+    combined.includes("dark") ||
+    combined.includes("death") ||
+    combined.includes("metal")
+  ) {
+
+    tags.push(
+      "Dark",
+      "Heavy",
+      "Experimental"
+    );
+
+  }
+
+
+  if (!tags.length) {
+
+    tags = [
+      "Electronic",
+      "Modern",
+      "Energetic",
+      "Alternative"
+    ];
+
+  }
+
+
+  tags =
+    [...new Set(tags)];
+
+
+  document
+    .getElementById("analysisText")
+    .textContent =
+      `Dein Thema "${state.theme}" wurde analysiert. ` +
+      `Die fünf Start-Songs bilden die Grundlage für passende ` +
+      `Genre-, Stil- und Energie-Vorschläge.`;
+
+
+  document
+    .getElementById("analysisTags")
+    .innerHTML =
+      tags
+        .map(
+          tag =>
+            `<span class="tag">${escapeHTML(tag)}</span>`
+        )
+        .join("");
+
+
+  document
+    .getElementById("analysisBox")
+    .classList.remove("hidden");
+
+
+  generateSuggestions();
+
+  document
+    .getElementById("suggestionArea")
+    .classList.remove("hidden");
+
+
+  toast(
+    "Songs analysiert und Vorschläge erstellt."
+  );
+
+}
+
+
+/* =========================================================
+   SONG DATABASE
+========================================================= */
+
+const database = [
+
+  ["Innerbloom","RÜFÜS DU SOL","electronic"],
+
+  ["Glue","Bicep","techno"],
+
+  ["Opus","Eric Prydz","electronic"],
+
+  ["Pjanoo","Eric Prydz","electronic"],
+
+  ["Losing It","FISHER","techno"],
+
+  ["Cola","CamelPhat","house"],
+
+  ["Marea (We've Lost Dancing)","Fred again..","electronic"],
+
+  ["Turn On The Lights again..","Fred again..","electronic"],
+
+  ["The Age Of Love","Age Of Love","techno"],
+
+  ["Your Mind","Shiba San","techno"],
+
+  ["Levels","Avicii","electronic"],
+
+  ["Animals","Martin Garrix","electronic"],
+
+  ["Tsunami","DVBBS & Borgeous","electronic"],
+
+  ["Satisfaction","Benny Benassi","electronic"],
+
+  ["Sandstorm","Darude","electronic"],
+
+  ["One More Time","Daft Punk","electronic"],
+
+  ["Midnight City","M83","indie"],
+
+  ["Do I Wanna Know?","Arctic Monkeys","indie"],
+
+  ["Electric Feel","MGMT","indie"],
+
+  ["The Less I Know The Better","Tame Impala","indie"],
+
+  ["Somebody Else","The 1975","indie"],
+
+  ["Sweater Weather","The Neighbourhood","indie"],
+
+  ["Never Be Like You","Flume","electronic"],
+
+  ["Kids","MGMT","indie"],
+
+  ["Take Me Out","Franz Ferdinand","indie"],
+
+  ["Mr. Brightside","The Killers","indie"],
+
+  ["Feel Good Inc.","Gorillaz","indie"],
+
+  ["Bad Guy","Billie Eilish","pop"],
+
+  ["Blinding Lights","The Weeknd","pop"],
+
+  ["Don't Start Now","Dua Lipa","pop"],
+
+  ["Titanium","David Guetta ft. Sia","electronic"],
+
+  ["Levels","Avicii","electronic"],
+
+  ["Animals","Martin Garrix","electronic"],
+
+  ["Pursuit of Happiness","Kid Cudi","party"],
+
+  ["Heads Will Roll - A-Trak Remix","Yeah Yeah Yeahs","electronic"],
+
+  ["Born Slippy","Underworld","techno"],
+
+  ["Insomnia","Faithless","electronic"],
+
+  ["Sandstorm","Darude","hard"],
+
+  ["Satisfaction","Benny Benassi","hard"],
+
+  ["Kernkraft 400","Zombie Nation","electronic"],
+
+  ["Infinity","Guru Josh Project","electronic"],
+
+  ["Freed From Desire","Gala","party"],
+
+  ["Blue","Eiffel 65","electronic"],
+
+  ["Better Off Alone","Alice Deejay","electronic"],
+
+  ["Children","Robert Miles","electronic"],
+
+  ["L'amour Toujours","Gigi D'Agostino","electronic"],
+
+  ["Everytime We Touch","Cascada","hard"],
+
+  ["Evacuate The Dancefloor","Cascada","dance"]
+
+];
+
+
+function generateSuggestions() {
+
+  const existing =
+    state.songs.map(
+      song =>
+        (
+          song.title +
+          "|" +
+          song.artist
+        ).toLowerCase()
+    );
+
+
+  const theme =
+    (
+      state.theme +
+      " " +
+      document
+        .getElementById("customTheme")
+        .value
+    ).toLowerCase();
+
+
+  let relevant =
+    database.filter(
+      item => {
+
+        const text =
+          (
+            item[0] +
+            " " +
+            item[1] +
+            " " +
+            item[2]
+          ).toLowerCase();
+
+        if (
+          theme.includes("techno") ||
+          theme.includes("hardstyle") ||
+          theme.includes("hardcore")
+        ) {
+
+          return (
+            item[2] === "techno" ||
+            item[2] === "hard" ||
+            item[2] === "electronic"
+          );
+
+        }
+
+
+        if (theme.includes("indie")) {
+
+          return (
+            item[2] === "indie" ||
+            item[2] === "electronic"
+          );
+
+        }
+
+
+        return true;
+
+      }
+    );
+
+
+  relevant =
+    relevant.filter(
+      item =>
+        !existing.includes(
+          (
+            item[0] +
+            "|" +
+            item[1]
+          ).toLowerCase()
+        )
+    );
+
+
+  relevant =
+    shuffle(relevant);
+
+
+  const amount =
+    Math.min(
+      Math.max(
+        10,
+        state.amount -
+        state.songs.length
+      ),
+      relevant.length
+    );
+
+
+  state.suggestions =
+    relevant.slice(0,amount);
+
+
+  renderSuggestions();
+
+}
+
+
+function renderSuggestions() {
+
+  const container =
+    document.getElementById("suggestionList");
+
+
+  container.innerHTML =
+    state.suggestions
+      .map(
+        item => `
+          <span class="tag">
+            ${escapeHTML(item[0])}
+            — ${escapeHTML(item[1])}
+          </span>
         `
       )
       .join("");
@@ -1316,292 +1851,392 @@ function renderSongs(){
 }
 
 
-function esc(s){
+function generateMoreSuggestions() {
 
-  return String(s||"")
-    .replaceAll("&","&amp;")
-    .replaceAll('"',"&quot;")
-    .replaceAll("<","&lt;")
-    .replaceAll(">","&gt;");
+  state.suggestionSeed++;
 
-}
-
-
-function fillSuggestions(){
-
-  const style =
-    ($("styleInput").value || state.theme)
-      .toLowerCase();
-
-
-  const pools =
-    style.includes("techno")
-      ?
-      [
-
-        [
-          "Innerbloom",
-          "RÜFÜS DU SOL"
-        ],
-
-        [
-          "The Age Of Love",
-          "Age Of Love"
-        ],
-
-        [
-          "Glue",
-          "Bicep"
-        ],
-
-        [
-          "Your Mind",
-          "Shiba San"
-        ],
-
-        [
-          "Opus",
-          "Eric Prydz"
-        ],
-
-        [
-          "Losing It",
-          "FISHER"
-        ],
-
-        [
-          "Pjanoo",
-          "Eric Prydz"
-        ],
-
-        [
-          "Turn On The Lights again..",
-          "Fred again.."
-        ],
-
-        [
-          "Cola",
-          "CamelPhat"
-        ],
-
-        [
-          "Marea (we've lost dancing)",
-          "Fred again.."
-        ]
-
-      ]
-      :
-      [
-
-        [
-          "Innerbloom",
-          "RÜFÜS DU SOL"
-        ],
-
-        [
-          "Midnight City",
-          "M83"
-        ],
-
-        [
-          "Do I Wanna Know?",
-          "Arctic Monkeys"
-        ],
-
-        [
-          "Electric Feel",
-          "MGMT"
-        ],
-
-        [
-          "The Less I Know The Better",
-          "Tame Impala"
-        ],
-
-        [
-          "Somebody Else",
-          "The 1975"
-        ],
-
-        [
-          "Sweater Weather",
-          "The Neighbourhood"
-        ],
-
-        [
-          "Never Be Like You",
-          "Flume"
-        ],
-
-        [
-          "Glue",
-          "Bicep"
-        ],
-
-        [
-          "One More Time",
-          "Daft Punk"
-        ]
-
-      ];
-
-
-  const needed =
-    Math.max(
-      5,
-      Math.min(
-        100,
-        +$("count").value || 20
-      )
-    );
-
-
-  for(
-    let i=state.songs.length;
-    i<needed;
-    i++
-  ){
-
-    const p =
-      pools[
-        i % pools.length
-      ];
-
-    state.songs.push({
-      title:p[0],
-      artist:p[1]
-    });
-
-  }
-
-
-  renderSongs();
+  generateSuggestions();
 
   toast(
-    "Passende Vorschläge ergänzt — alles bleibt bearbeitbar."
+    "Neue Vorschläge erstellt."
   );
 
 }
 
 
-function createCards(){
+function addSuggestions() {
 
-  const count =
-    Math.max(
-      5,
-      Math.min(
-        100,
-        +$("count").value || 20
-      )
-    );
+  const target =
+    state.amount;
 
 
-  if(!state.songs.length){
+  for (
+    const suggestion of state.suggestions
+  ) {
 
-    addSong(
-      "Innerbloom",
-      "RÜFÜS DU SOL"
-    );
+    if (
+      state.songs.length >= target
+    ) {
 
-  }
+      break;
 
+    }
 
-  if(
-    $("suggestMode").value==="smart"
-    &&
-    state.songs.length<count
-  ){
-
-    fillSuggestions();
-
-  }
-
-
-  while(
-    state.songs.length<count
-  ){
 
     state.songs.push({
 
       title:
-        "Dein Song "+
-        (state.songs.length+1),
+        suggestion[0],
 
       artist:
-        "Dein Artist"
+        suggestion[1]
 
     });
+
+  }
+
+
+  while (
+    state.songs.length < target
+  ) {
+
+    const item =
+      database[
+        state.songs.length %
+        database.length
+      ];
+
+
+    state.songs.push({
+
+      title:item[0],
+
+      artist:item[1]
+
+    });
+
+  }
+
+
+  renderSongRows();
+
+
+  toast(
+    state.songs.length +
+    " Songs vorhanden."
+  );
+
+}
+
+
+/* =========================================================
+   SAVE CARDS
+========================================================= */
+
+function saveCardsAndContinue() {
+
+  const valid =
+    state.songs.filter(
+      song =>
+        song.title.trim() &&
+        song.artist.trim()
+    );
+
+
+  if (valid.length < 5) {
+
+    toast(
+      "Du brauchst mindestens 5 vollständige Songs."
+    );
+
+    return;
 
   }
 
 
   state.cards =
     state.songs
-      .slice(0,count)
+      .slice(
+        0,
+        state.amount
+      )
       .map(
-        (s,i)=>({
+        (song,index) => ({
+
+          id:
+            index + 1,
 
           title:
-            s.title ||
-            "Dein Song",
+            song.title,
 
           artist:
-            s.artist ||
-            "Dein Artist",
+            song.artist,
 
-          gradient:
-            [
-              "g1",
-              "g2",
-              "g3",
-              "g4",
-              "g5"
-            ][i%5]
+          design:
+            index % 6 === 0
+              ? "rainbow"
+              : index % 6 === 1
+              ? "pink"
+              : index % 6 === 2
+              ? "blue"
+              : index % 6 === 3
+              ? "green"
+              : index % 6 === 4
+              ? "yellow"
+              : "black"
 
         })
       );
 
 
-  state.selected=0;
-
   renderCards();
 
-  $("cardsSection")
-    .classList
-    .remove("hidden");
 
-  $("boxSection")
-    .classList
-    .remove("hidden");
+  document
+    .getElementById("songPanel")
+    .classList.add("hidden");
 
-  $("step3")
-    .classList
-    .add("on");
 
-  $("step4")
-    .classList
-    .add("on");
+  document
+    .getElementById("cardsPanel")
+    .classList.remove("hidden");
 
-  scrollToId(
-    "cardsSection"
-  );
 
-  toast(
-    count+" Karten erstellt!"
+  document
+    .getElementById("step3")
+    .classList.add("active");
+
+
+  goTo("cardsPanel");
+
+}
+
+
+/* =========================================================
+   SPOTIFY URL
+========================================================= */
+
+function spotifySearchURL(title,artist) {
+
+  const query =
+    encodeURIComponent(
+      title +
+      " " +
+      artist
+    );
+
+
+  return (
+    "https://open.spotify.com/search/" +
+    query
   );
 
 }
 
 
-function renderCards(){
+/* =========================================================
+   QR
+========================================================= */
 
-  $("cardSelect").innerHTML =
+function qrURL(url) {
+
+  return (
+    "https://api.qrserver.com/v1/create-qr-code/" +
+    "?size=160x160&data=" +
+    encodeURIComponent(url)
+  );
+
+}
+
+
+/* =========================================================
+   CARDS
+========================================================= */
+
+function gradientFor(design) {
+
+  switch(design) {
+
+    case "pink":
+      return "linear-gradient(145deg,#ff36d1,#ff7654,#0a0a0d)";
+
+    case "blue":
+      return "linear-gradient(145deg,#55cfff,#8d5cff,#08080b)";
+
+    case "green":
+      return "linear-gradient(145deg,#4bf3a8,#55cfff,#08080b)";
+
+    case "yellow":
+      return "linear-gradient(145deg,#ffe65a,#ff36d1,#08080b)";
+
+    case "black":
+      return "linear-gradient(145deg,#3b3b45,#08080b,#181820)";
+
+    default:
+      return "linear-gradient(145deg,#ff36d1,#ffe65a,#4bf3a8,#55cfff,#a477ff)";
+
+  }
+
+}
+
+
+function renderCards() {
+
+  const grid =
+    document.getElementById("cardGrid");
+
+
+  grid.innerHTML =
     state.cards
       .map(
-        (c,i)=>`
+        (card,index) => {
 
-          <option value="${i}">
-            Karte ${i+1} · ${esc(c.title)}
+          const spotify =
+            spotifySearchURL(
+              card.title,
+              card.artist
+            );
+
+
+          return `
+            <button
+              class="music-card"
+              style="background:${gradientFor(card.design)}"
+              onclick="editCard(${index})">
+
+              <div class="card-top">
+                MY CARDS ·
+                ${String(index+1).padStart(3,"0")}
+              </div>
+
+              <div class="card-main">
+
+                <div class="card-title">
+                  ${escapeHTML(card.title)}
+                </div>
+
+                <div class="card-artist">
+                  ${escapeHTML(card.artist)}
+                </div>
+
+              </div>
+
+              <div class="card-bottom">
+
+                <div>
+
+                  <div class="spotify-link">
+                    SPOTIFY
+                  </div>
+
+                  <div class="spotify-link">
+                    QR SCAN
+                  </div>
+
+                </div>
+
+                <div class="qr">
+
+                  <img
+                    src="${qrURL(spotify)}"
+                    alt="Spotify QR Code">
+
+                </div>
+
+              </div>
+
+            </button>
+          `;
+
+        }
+      )
+      .join("");
+
+}
+
+
+/* =========================================================
+   MANUAL SONG
+========================================================= */
+
+function addManualSong() {
+
+  state.cards.push({
+
+    id:
+      state.cards.length + 1,
+
+    title:
+      "Neuer Song",
+
+    artist:
+      "Interpret",
+
+    design:
+      "rainbow"
+
+  });
+
+
+  renderCards();
+
+  toast(
+    "Neue Karte hinzugefügt."
+  );
+
+}
+
+
+/* =========================================================
+   DESIGNER
+========================================================= */
+
+function openDesigner() {
+
+  if (!state.cards.length) {
+
+    toast(
+      "Erstelle zuerst deine Karten."
+    );
+
+    return;
+
+  }
+
+
+  document
+    .getElementById("designPanel")
+    .classList.remove("hidden");
+
+
+  document
+    .getElementById("step4")
+    .classList.add("active");
+
+
+  renderDesignSelect();
+
+  renderDesign();
+
+  goTo("designPanel");
+
+}
+
+
+function renderDesignSelect() {
+
+  const select =
+    document.getElementById("designSelect");
+
+
+  select.innerHTML =
+    state.cards
+      .map(
+        (card,index) => `
+
+          <option value="${index}">
+            Karte ${index+1} ·
+            ${escapeHTML(card.title)}
           </option>
 
         `
@@ -1609,351 +2244,474 @@ function renderCards(){
       .join("");
 
 
-  $("cardSelect").value =
-    state.selected;
-
-
-  renderSelectedForm();
-
-
-  $("cards").innerHTML =
-    state.cards
-      .map(
-        (c,i)=>`
-
-          <button
-            class="play-card"
-            style="background:${gradients[c.gradient]}"
-            onclick="selectCard(${i})">
-
-            <div class="card-num">
-              MY CARDS ·
-              ${String(i+1).padStart(3,"0")}
-            </div>
-
-            <div>
-
-              <div class="card-song">
-                ${esc(c.title)}
-              </div>
-
-              <div class="card-artist">
-                ${esc(c.artist)}
-              </div>
-
-            </div>
-
-            <div class="card-footer">
-
-              <span>
-                ${esc(state.theme)}
-              </span>
-
-              <span class="qr">
-                QR
-              </span>
-
-            </div>
-
-          </button>
-
-        `
-      )
-      .join("");
+  select.value =
+    state.selectedCard;
 
 }
 
 
-function selectCard(i){
-
-  state.selected=i;
-
-  $("cardSelect").value=i;
-
-  renderSelectedForm();
-
-  renderCardsOnly();
-
-  scrollToId(
-    "cardsSection"
-  );
-
-}
-
-
-function renderSelectedForm(){
-
-  const c =
-    state.cards[state.selected];
-
-  if(!c){
-    return;
-  }
-
-
-  $("editSong").value =
-    c.title;
-
-  $("editArtist").value =
-    c.artist;
-
-  $("editGradient").value =
-    c.gradient;
-
-}
-
-
-function updateSelected(){
-
-  const c =
-    state.cards[state.selected];
-
-  if(!c){
-    return;
-  }
-
-
-  c.title =
-    $("editSong").value;
-
-  c.artist =
-    $("editArtist").value;
-
-  c.gradient =
-    $("editGradient").value;
-
-
-  renderCardsOnly();
-
-
-  $("cardSelect")
-    .options[state.selected]
-    .textContent =
-      `Karte ${state.selected+1} · ${c.title}`;
-
-}
-
-
-function renderCardsOnly(){
-
-  $("cards").innerHTML =
-    state.cards
-      .map(
-        (c,i)=>`
-
-          <button
-            class="play-card"
-            style="background:${gradients[c.gradient]}"
-            onclick="selectCard(${i})">
-
-            <div class="card-num">
-              MY CARDS ·
-              ${String(i+1).padStart(3,"0")}
-            </div>
-
-            <div>
-
-              <div class="card-song">
-                ${esc(c.title)}
-              </div>
-
-              <div class="card-artist">
-                ${esc(c.artist)}
-              </div>
-
-            </div>
-
-            <div class="card-footer">
-
-              <span>
-                ${esc(state.theme)}
-              </span>
-
-              <span class="qr">
-                QR
-              </span>
-
-            </div>
-
-          </button>
-
-        `
-      )
-      .join("");
-
-}
-
-
-function addCard(){
-
-  state.cards.push({
-
-    title:"Dein Song",
-
-    artist:"Dein Artist",
-
-    gradient:"g5"
-
-  });
-
-
-  state.selected =
-    state.cards.length-1;
-
-
-  renderCards();
-
-  toast(
-    "Neue Karte hinzugefügt"
-  );
-
-}
-
-
-function deleteSelected(){
-
-  if(
-    state.cards.length<=5
-  ){
-
-    toast(
-      "Mindestens 5 Karten bleiben erhalten."
-    );
-
-    return;
-  }
-
-
-  state.cards.splice(
-    state.selected,
-    1
-  );
-
-
-  state.selected =
-    Math.max(
-      0,
-      state.selected-1
+function selectDesignCard() {
+
+  state.selectedCard =
+    Number(
+      document
+        .getElementById("designSelect")
+        .value
     );
 
 
-  renderCards();
-
-  toast(
-    "Karte gelöscht"
-  );
+  renderDesign();
 
 }
 
 
-function renderBox(){
+function renderDesign() {
 
-  state.box={
+  const card =
+    state.cards[state.selectedCard];
 
-    name:
-      $("boxName").value,
 
-    sub:
-      $("boxSub").value,
+  if (!card) {
+    return;
+  }
 
-    creator:
-      $("creator").value
+
+  document
+    .getElementById("designTitle")
+    .value =
+      card.title;
+
+
+  document
+    .getElementById("designArtist")
+    .value =
+      card.artist;
+
+
+  document
+    .getElementById("designGradient")
+    .value =
+      card.design;
+
+
+  const spotify =
+    spotifySearchURL(
+      card.title,
+      card.artist
+    );
+
+
+  document
+    .getElementById("bigCard")
+    .style.background =
+      gradientFor(card.design);
+
+
+  document
+    .getElementById("bigCard")
+    .innerHTML = `
+
+      <div>
+
+        <div class="card-top">
+          MY CARDS ·
+          ${String(state.selectedCard+1).padStart(3,"0")}
+        </div>
+
+      </div>
+
+
+      <div>
+
+        <div class="card-title">
+          ${escapeHTML(card.title)}
+        </div>
+
+        <div class="card-artist">
+          ${escapeHTML(card.artist)}
+        </div>
+
+      </div>
+
+
+      <div class="card-bottom">
+
+        <div class="spotify-link">
+          SCAN TO OPEN<br>
+          SPOTIFY
+        </div>
+
+        <div class="qr">
+
+          <img
+            src="${qrURL(spotify)}">
+
+        </div>
+
+      </div>
+
+    `;
+
+}
+
+
+function updateDesign() {
+
+  const card =
+    state.cards[state.selectedCard];
+
+
+  if (!card) {
+    return;
+  }
+
+
+  card.title =
+    document
+      .getElementById("designTitle")
+      .value;
+
+
+  card.artist =
+    document
+      .getElementById("designArtist")
+      .value;
+
+
+  card.design =
+    document
+      .getElementById("designGradient")
+      .value;
+
+
+  renderDesign();
+
+  renderCards();
+
+}
+
+
+/* =========================================================
+   BOX
+========================================================= */
+
+function openBoxDesigner() {
+
+  document
+    .getElementById("boxPanel")
+    .classList.remove("hidden");
+
+
+  document
+    .getElementById("step5")
+    .classList.add("active");
+
+
+  renderBox();
+
+  goTo("boxPanel");
+
+}
+
+
+function renderBox() {
+
+  const name =
+    document
+      .getElementById("boxName")
+      .value ||
+      "MY CARDS";
+
+
+  const subtitle =
+    document
+      .getElementById("boxSubtitle")
+      .value ||
+      "YOUR MUSIC · YOUR CARDS";
+
+
+  const creator =
+    document
+      .getElementById("boxCreator")
+      .value;
+
+
+  document
+    .getElementById("boxPreview")
+    .innerHTML = `
+
+      <div class="box-content">
+
+        <div class="box-title rainbow">
+          ${escapeHTML(name)}
+        </div>
+
+        <div class="box-subtitle">
+          ${escapeHTML(subtitle)}
+        </div>
+
+        <div
+          style="
+            margin-top:15px;
+            color:#777;
+          ">
+
+          ${escapeHTML(creator)}
+
+        </div>
+
+      </div>
+
+    `;
+
+}
+
+
+/* =========================================================
+   SAVE
+========================================================= */
+
+function saveCardsFile() {
+
+  const data = {
+
+    project:
+      "MY CARDS",
+
+    theme:
+      state.theme,
+
+    amount:
+      state.amount,
+
+    cards:
+      state.cards,
+
+    created:
+      new Date().toISOString()
 
   };
 
 
-  $("boxPreview").innerHTML = `
+  downloadJSON(
+    data,
+    "my-cards.json"
+  );
 
-    <div class="box-content">
 
-      <div class="box-name rainbow">
-        ${esc(
-          state.box.name ||
-          "MY CARDS"
-        )}
-      </div>
-
-      <div>
-        ${esc(
-          state.box.sub ||
-          "MY OWN MUSIC GAME"
-        )}
-      </div>
-
-      <div
-        style="margin-top:14px;color:#aaa">
-
-        ${esc(
-          state.box.creator
-        )}
-
-      </div>
-
-    </div>
-
-  `;
+  toast(
+    "Deine Karten wurden gespeichert."
+  );
 
 }
 
 
-function saveProject(){
+function downloadProject() {
+
+  const data = {
+
+    project:
+      "MY CARDS",
+
+    theme:
+      state.theme,
+
+    amount:
+      state.amount,
+
+    songs:
+      state.songs,
+
+    cards:
+      state.cards,
+
+    box:{
+
+      name:
+        document
+          .getElementById("boxName")
+          .value,
+
+      subtitle:
+        document
+          .getElementById("boxSubtitle")
+          .value,
+
+      creator:
+        document
+          .getElementById("boxCreator")
+          .value
+
+    }
+
+  };
+
+
+  downloadJSON(
+    data,
+    "my-cards-project.json"
+  );
+
+
+  toast(
+    "Projekt gespeichert."
+  );
+
+}
+
+
+function downloadJSON(data,filename) {
 
   const blob =
     new Blob(
       [
         JSON.stringify(
-          state,
+          data,
           null,
           2
         )
       ],
       {
-        type:"application/json"
+        type:
+          "application/json"
       }
     );
+
+
+  const url =
+    URL.createObjectURL(blob);
 
 
   const a =
     document.createElement("a");
 
 
-  a.href =
-    URL.createObjectURL(blob);
-
+  a.href = url;
 
   a.download =
-    "my-cards-project.json";
+    filename;
 
+  document.body.appendChild(a);
 
   a.click();
 
+  a.remove();
 
-  URL.revokeObjectURL(
-    a.href
-  );
+  URL.revokeObjectURL(url);
+
+}
 
 
-  toast(
-    "Projekt gespeichert"
+/* =========================================================
+   EDIT CARD
+========================================================= */
+
+function editCard(index) {
+
+  state.selectedCard =
+    index;
+
+
+  document
+    .getElementById("designPanel")
+    .classList
+    .remove("hidden");
+
+
+  document
+    .getElementById("step4")
+    .classList
+    .add("active");
+
+
+  renderDesignSelect();
+
+  renderDesign();
+
+  goTo("designPanel");
+
+}
+
+
+/* =========================================================
+   UTILITIES
+========================================================= */
+
+function shuffle(array) {
+
+  return [...array].sort(
+    () => Math.random() - .5
   );
 
 }
 
 
-/* START */
+function escapeHTML(value) {
+
+  return String(value || "")
+    .replaceAll("&","&amp;")
+    .replaceAll("<","&lt;")
+    .replaceAll(">","&gt;")
+    .replaceAll('"',"&quot;")
+    .replaceAll("'","&#039;");
+
+}
+
+
+function goTo(id) {
+
+  const element =
+    document.getElementById(id);
+
+
+  if (element) {
+
+    element.scrollIntoView({
+      behavior:"smooth",
+      block:"start"
+    });
+
+  }
+
+}
+
+
+function toast(message) {
+
+  const element =
+    document.getElementById("toast");
+
+
+  element.textContent =
+    message;
+
+
+  element.classList.remove(
+    "hidden"
+  );
+
+
+  setTimeout(
+    () => {
+
+      element.classList.add(
+        "hidden"
+      );
+
+    },
+    2500
+  );
+
+}
+
+
+/* =========================================================
+   START
+========================================================= */
 
 renderThemes();
 
-
-for(
-  let i=0;
-  i<5;
-  i++
-){
-
-  addSong();
-
-}
+createInitialSongs();
 
 </script>
 
