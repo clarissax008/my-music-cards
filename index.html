@@ -318,15 +318,66 @@
 </div>
 
   </main>
+<section id="card-creator">
+    <h2>Create Your Card</h2>
 
+    <label for="title">Title</label>
+    <input type="text" id="title" placeholder="Enter song title">
+
+    <label for="artist">Artist</label>
+    <input type="text" id="artist" placeholder="Enter artist">
+
+    <label for="year">Release Year</label>
+    <input type="number" id="year" placeholder="Enter release year">
+
+    <button onclick="saveCard()">Save Card</button>
+
+    <div id="created-cards"></div>
+
+    <button onclick="addNewCard()">Add New Card</button>
+</section>
   <footer>
-    MY MUSIC CARDS · Your music, your game.
-  </footer>
-
+   
   <script>
-    function startCreating() {
-      alert("🎵 The card creator is coming next!");
+    function saveCard() {
+    const title = document.getElementById("title").value;
+    const artist = document.getElementById("artist").value;
+    const year = document.getElementById("year").value;
+
+    if (!title || !artist || !year) {
+        alert("Please fill in all fields.");
+        return;
     }
+
+    const card = document.createElement("div");
+    card.className = "card";
+
+    card.innerHTML = `
+        <div class="card-label">Music Card</div>
+
+        <div class="card-title">
+            ${title}
+        </div>
+
+        <div class="card-artist">
+            ${artist}
+        </div>
+
+        <div class="card-year">
+            ${year}
+        </div>
+    `;
+
+    document.getElementById("created-cards").appendChild(card);
+
+    document.getElementById("title").value = "";
+    document.getElementById("artist").value = "";
+    document.getElementById("year").value = "";
+}
+
+function addNewCard() {
+    document.getElementById("title").focus();
+}
   </script>
 
 </body>
